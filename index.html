@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>COMP3033J · Computer Graphics | Practice Exam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142d4c'/%3E%3Cpath d='M16 4L27 10V22L16 28L5 22V10ZM5 10L16 16L27 10M16 16V28' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#142e4e;--ink:#192b43;--muted:#5e6e83;--border:#dce3ec;--mid:#c8d2df;--paper:#fff;--bg:#f3f6fa;--blue:#1d58b1;--lite:#eaf2ff;--green:#156548;--greenbg:#e9f7f1;--red:#ac3838;--redbg:#fff1f1;--amber:#92580b;--amberbg:#fff6e6;--top:70px;--pad:30px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;display:inline-flex;align-items:center;justify-content:center;background:none;gap:8px;padding:0;line-height:1.25;transition:background-color .14s,color .14s,border-color .14s;touch-action:manipulation}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #79afff;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+svg{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+button svg{pointer-events:none}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,93%);margin:auto}
+header{position:sticky;z-index:5;top:0;background:var(--navy);color:white;box-shadow:0 1px 2px #102b4618}
+.head,.brand,.timer,.line,.metrics,.row,.actions,.legend,.tools,.key-tag{display:flex;align-items:center}
+.head{justify-content:space-between;height:var(--top);gap:20px}
+.brand{font-size:18px;gap:14px}
+.brand .logo{width:36px;height:40px;stroke-width:1.55;color:#fff}
+.brand strong{letter-spacing:.45px}
+.separ{width:1px;height:22px;background:#ffffff42}
+.brand .subject{color:#eaf1fb;font-weight:450;letter-spacing:-.28px}
+.timer{gap:20px}
+#guide{color:#e1ecfc;font-size:14px;font-weight:500}
+#guide:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#digits{display:flex;align-items:center;gap:9px;font:600 22px/1.15 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.3px;white-space:nowrap}
+#digits svg{width:20px;height:20px;color:#c6d9ef}
+#digits.low{color:#ffcf88}
+#timerBtn{font-size:14px;color:#173457;border:0;min-width:117px}
+#timerBtn svg{width:15px;height:15px}
+#timerBtn:disabled{color:white;opacity:1;background:#ffffff15}
+#timerBtn:hover:not(:disabled){background:#e8effb}
+.btn{height:41px;background:white;font-weight:600;font-size:14px;border-radius:7px;border:1px solid var(--mid);padding:0 16px;white-space:nowrap;gap:8px}
+.btn.small{height:36px;font-size:14px;padding:0 13px;gap:7px}
+.btn:hover:not(:disabled){background:#f4f7fb;border-color:#9bacc1}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary:hover:not(:disabled){background:#174b99;border-color:#174b99}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.dark:hover:not(:disabled){background:#214269;border-color:#214269}
+.btn.danger{color:var(--red);border-color:#eabebc}
+.btn.danger:hover{background:var(--redbg)}
+.btn.quiet{border:0;color:var(--muted);padding:0 9px;font-weight:500;background:none}
+.btn.quiet:hover:not(:disabled){color:var(--ink);background:var(--bg)}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:29px 0 23px}
+h1{font-size:29px;letter-spacing:-.8px;line-height:1.2;font-weight:660}
+.intro-left{display:flex;align-items:center;flex-wrap:wrap;gap:21px}
+.metrics{gap:13px;color:var(--muted);font-size:14px}
+.metrics span+span:before{content:"";display:inline-block;vertical-align:middle;margin:0 13px 2px 0;width:4px;height:4px;border-radius:100%;background:#93a1b4}
+#saveState{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center;white-space:nowrap}
+#saveState.error{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 386px;gap:24px;align-items:start;padding-bottom:44px}
+.panel{background:#fff;border-radius:13px;border:1px solid var(--border);box-shadow:0 3px 9px #142e4e04,0 1px 2px #142e4e04}
+main{min-width:0}
+.row{justify-content:space-between;gap:12px}
+.line,.actions,.legend,.tools{gap:12px}
+.qhead{padding:20px var(--pad);border-bottom:1px solid var(--border)}
+.qhead h2{font-size:21px;font-weight:670;letter-spacing:-.5px;line-height:1.3}
+.qhead .line{flex-wrap:wrap}
+.qhead .number{white-space:nowrap}
+.qtype{font-size:13px;line-height:1.2;font-weight:600;border-radius:5px;padding:5px 9px;background:var(--lite);color:#2355a5}
+.qmarks,.muted{color:var(--muted);font-size:14px}
+#flag.on{color:var(--amber);background:var(--amberbg);border-color:#edc47d}
+#flag.on svg{fill:#eda332}
+.body{padding:25px var(--pad) 24px}
+.stem{font-size:20px;line-height:1.45;font-weight:560;letter-spacing:-.27px;overflow-wrap:anywhere}
+.hint{margin-top:8px;color:var(--muted);font-size:14px}
+.choices{display:grid;gap:11px;margin:21px 0 0}
+.option{display:flex;justify-content:start;text-align:left;padding:14px 17px;border-radius:8px;border:1px solid #d2dce8;min-height:57px;gap:12px;line-height:1.45;font-size:16px;background:white;position:relative}
+.option:disabled{opacity:1}
+.marker{display:flex;align-items:center;justify-content:center;flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #9aaabe;background:white;color:white;margin-right:2px}
+.marker:after{content:"";border-radius:50%;width:9px;height:9px;display:block;background:currentColor}
+.marker svg{height:15px;width:15px;stroke-width:2.7}
+.option .letter{font-size:15px;font-weight:610;color:#506078;min-width:17px}
+.option .text{flex:1}
+@media(hover:hover){.option:hover:not(:disabled){border-color:#87aade;background:#f7faff}}
+.option.chosen:not(.good):not(.wrong){border-color:var(--blue);background:#f0f6ff;box-shadow:0 0 0 .3px var(--blue)}
+.chosen .letter{color:var(--blue)}
+.chosen .marker{background:var(--blue);border-color:var(--blue)}
+.option.good{border-color:#79bf9e;background:var(--greenbg)}
+.option.wrong{border-color:#e7a6a6;background:var(--redbg)}
+.good .status{color:var(--green)}
+.wrong .status{color:var(--red)}
+.good.chosen .marker{background:var(--green);border-color:var(--green)}
+.wrong.chosen .marker{background:var(--red);border-color:var(--red)}
+.tools{margin-top:21px;flex-wrap:wrap}
+#check{border-color:#b9cce9;color:var(--blue)}
+#check:hover{background:var(--lite)}
+#response{margin-top:20px;scroll-margin:calc(var(--top) + 16px);padding:18px 19px;border:1px solid var(--border);background:#f7f9fc;border-radius:9px}
+#response h3{font-weight:650;font-size:16px;display:flex;align-items:center;gap:8px}
+#response .answer{margin-top:9px;font-weight:570;border-bottom:1px solid var(--border);padding-bottom:10px;font-size:15px}
+#response .answer span{display:inline-flex;margin:0 13px 0 0}
+#response .why{margin-top:12px;line-height:1.8;font-size:15px}
+.ref{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center;margin-top:10px}
+.ref svg{width:16px;height:16px}
+.right{color:var(--green)}
+.incorrect{color:var(--red)}
+.part{color:var(--amber)}
+.qfoot{border-top:1px solid var(--border);padding:19px var(--pad);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.qfoot .btn{min-width:115px}
+.qfoot .muted{font-size:13px}
+.more{font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);margin:18px 0 0}
+kbd{font:inherit;display:inline-block;font-size:14px;border:1px solid #cbd4e0;min-width:24px;line-height:20px;text-align:center;border-radius:4px;color:#51647a;background:#fff}
+kbd+kbd{margin-left:-4px}
+.bank{display:grid;grid-template-columns:1fr 1fr;padding:13px 18px;gap:8px 18px;margin-top:17px;border-radius:8px;background:#f3f6fa}
+.bank .key-tag{gap:9px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.bank b{font-size:13px;display:grid;place-content:center;background:#fff;border:1px solid #ced8e6;color:#384e6b;min-width:23px;height:23px;border-radius:5px}
+.pairs{margin-top:6px}
+.pair{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-size:15px}
+.pair+.pair{border-top:1px solid #e2e8f0}
+.pairtext{display:flex;gap:9px;align-items:baseline}
+.pairtext b{min-width:15px;color:#566981;font-size:14px}
+.letters{display:flex;align-items:center;gap:5px;justify-content:space-between}
+.pick{font-size:14px;font-weight:600;min-width:33px;height:35px;border-radius:6px;background:white;border:1px solid var(--mid);color:#40536c}
+.pick[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.pick.used{color:#97a6b8;background:#f5f7fa;border-color:#e4eaf0}
+.pick:hover:not(:disabled){border-color:var(--blue)}
+.pick:disabled{opacity:1}
+.pick.yes{background:var(--green);color:white;border-color:var(--green)}
+.pick.no{background:var(--redbg);color:var(--red);border-color:#e09797}
+.match .tools{margin-top:6px}
+aside{position:sticky;top:calc(var(--top) + 15px);max-height:calc(100dvh - var(--top) - 29px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.navmain{padding:21px 21px 19px}
+.navhead{margin-bottom:17px}
+.navhead h2,.summary h2{font-size:18px;letter-spacing:-.35px;font-weight:660}
+.filter{position:relative;display:flex;align-items:center}
+#filter{appearance:none;-webkit-appearance:none;padding:0 26px 0 10px;font-size:13px;font-weight:530;border-radius:6px;background:white;border:1px solid #ccd6e3;color:var(--ink);height:32px;field-sizing:content;max-width:139px}
+.filter svg{position:absolute;right:7px;width:14px;height:14px;pointer-events:none}
+.stats{font-size:14px;color:var(--muted);line-height:1.5}
+.stats strong{color:var(--ink);font-weight:650}
+#flagCount{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:14px}
+#flagCount svg{width:15px;height:15px}
+#flagCount.has{color:var(--amber)}
+#flagCount.has svg{fill:#f8c465}
+#flagCount:hover{text-decoration:underline}
+.track{height:6px;border-radius:6px;margin:9px 0 20px;background:#e7edf4;overflow:hidden}
+#fill{height:100%;background:var(--blue);transition:width .18s ease}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 5px}
+.cell{position:relative;font-size:13px;font-weight:540;color:#374a62;border:1px solid #d4dde9;border-radius:5px;height:31px;overflow:hidden;font-variant-numeric:tabular-nums}
+.cell,.legend i:not(.flagMini){background:#fff}
+.cell.todo,.legend i.todo{background:linear-gradient(0deg,#a9c9f5 12%,white 12%);border-color:#94b8e7}
+.cell.done,.legend i.done{background:#e0edff;border-color:#acc8f1;color:#164f9d}
+.cell.pass,.legend i.pass{background:#e4f5ed;border-color:#95ceaf;color:var(--green)}
+.cell.fail,.legend i.fail{background:var(--redbg);border-color:#e9b4b4;color:var(--red)}
+.cell.some,.legend i.some{background:var(--amberbg);border-color:#edcd90;color:var(--amber)}
+.cell.current,.legend i.current{color:white;background:var(--blue);border-color:var(--blue);font-weight:680}
+.cell.flagged:after,.legend .flagMini:after{content:'';position:absolute;top:0;right:0;width:0;height:0;border-top:10px solid #ee980c;border-left:10px solid transparent}
+.cell:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.cell.checked:not(.current):before{content:'';width:4px;height:4px;background:var(--blue);border-radius:50%;position:absolute;bottom:2px;left:2px}
+.legend{gap:11px 14px;flex-wrap:wrap;font-size:12px;color:#55667e;justify-content:flex-start;margin-top:17px}
+.legend span{display:flex;gap:5px;align-items:center}
+.legend i{width:12px;height:12px;border:1px solid #c7d2df;border-radius:3px;position:relative;overflow:hidden}
+.legend i.flagMini:after{border-width:7px}
+.legend i.todo{background:linear-gradient(0deg,#93b6e6 26%,white 26%)}
+.navend{padding:17px 21px 20px;border-top:1px solid var(--border)}
+.navend .btn{width:100%;height:43px;gap:9px;font-size:15px}
+#closeMap,#mobileMap,#backdrop{display:none}
+#resetFilter{font-size:13px;color:var(--blue);font-weight:600;margin-top:10px}
+.empty{background:#f6f8fb;border-radius:6px;padding:16px;color:var(--muted);font-size:14px;text-align:center}
+#report{padding:27px var(--pad)}
+.scorebox{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:21px;margin-bottom:19px}
+.scorebox h2,.modalTitle{font-weight:660;font-size:22px;letter-spacing:-.45px}
+.scorebox p{margin-top:5px}
+.score{font-size:38px;font-weight:710;color:var(--blue);letter-spacing:-1.6px;text-align:right}
+.score small{font-size:19px;color:var(--muted);letter-spacing:-.4px;font-weight:550}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{border-radius:7px;background:#f3f6fa;padding:13px 0;text-align:center;font-size:13px;color:var(--muted)}
+.metric b{display:block;font-size:23px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:21px auto}
+th,td{padding:11px 8px;border-bottom:1px solid #e4e9f0}
+th{font-size:13px;font-weight:600;color:#52627a;background:#f4f7fb}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+tr.total{font-weight:650}
+.reportlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#report .note,.note{font-size:14px;color:var(--muted);line-height:1.6}
+dialog{color:var(--ink);border:none;padding:0;width:min(520px,93%);max-height:92dvh;overflow:auto;border-radius:13px;box-shadow:0 15px 80px #16294038}
+dialog::backdrop,#backdrop{background:#11283f66}
+.modalcontent{padding:23px 25px 25px}
+#modalbody{font-size:15px;line-height:1.6;margin:12px 0 19px;color:#435670}
+#modalbody p+p{margin-top:10px}
+#modalbody strong{color:var(--ink);font-weight:650}
+.modalfoot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.iconbtn{color:var(--muted);padding:6px;border-radius:6px}
+.iconbtn:hover{background:var(--bg)}
+dialog .settings{border-top:1px solid var(--border);padding-top:13px;display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+#modalbody table{margin:12px auto 16px}
+#modalbody th,#modalbody td{padding:7px}
+.jump{color:var(--blue);font-weight:600}
+.jump:hover{text-decoration:underline}
+.toast{position:fixed;z-index:20;left:50%;bottom:25px;transform:translateX(-50%);width:max-content;max-width:92vw;padding:12px 20px;background:#162d49;color:white;font-size:14px;box-shadow:0 3px 15px #172d4525;border-radius:8px;pointer-events:none}
+@media(min-width:981px) and (max-width:1199px){
+:root{--pad:22px}.layout{grid-template-columns:minmax(0,1fr) 360px;gap:17px}.wrap{width:95%}.navmain{padding:18px 17px}.navend{padding:17px}.cell{height:29px}.qhead .line{gap:8px}.brand{gap:11px}.pair{gap:10px}.pick{min-width:28px;height:33px}.letters{gap:4px}.bank{gap:8px;padding:12px}.bank .key-tag{font-size:14px}
+}
+@media(min-width:981px) and (max-height:820px){
+:root{--top:61px;--pad:24px}.intro{padding:21px 0 17px}h1{font-size:26px}.qhead,.qfoot{padding-block:16px}.body{padding-block:20px}.choices{margin-top:16px;gap:9px}.option{padding-block:12px;min-height:52px}.navmain{padding-block:16px 14px}.navhead{margin-bottom:11px}.navend{padding-block:14px}.track{margin:8px 0 16px}.legend{margin-top:13px}.grid{row-gap:5px}.cell{height:29px}.more{margin-top:11px}
+}
+@media(max-width:980px){
+:root{--top:62px;--pad:23px}.layout{display:block}.wrap{width:93%}.intro{padding:22px 0 17px}.intro-left{display:block}h1{font-size:25px}.metrics{margin-top:5px}.brand .subject,.brand .separ,.timer .separ,#saveState,#guide span{display:none}.timer{gap:15px}.brand{font-size:16px;gap:9px}.brand .logo{width:30px}.timer #guide{padding:6px}
+#mobileMap{display:inline-flex}#mobileMap .badge{color:var(--blue);font-weight:600}
+aside{display:none;position:fixed;right:2vw;top:14px;width:min(94vw,420px);max-height:calc(100dvh - 28px);z-index:12}
+#closeMap{display:inline-flex}body.map{overflow:hidden}body.map aside{display:block}body.map #backdrop{display:block;position:fixed;inset:0;z-index:10}
+.navmain{padding:16px}.cell{height:34px}.navhead .line{gap:4px}.qhead{padding-block:17px}.navend{padding:15px 16px}.more{display:none}
+}
+@media(max-width:680px){
+:root{--pad:16px;--top:56px}.wrap{width:94%}.brand{font-size:14px;gap:6px}.brand .logo{width:24px}.brand strong{letter-spacing:0}#digits{font-size:17px;gap:5px}#digits svg{display:none}.timer{gap:9px}#timerBtn{min-width:0;padding:0 10px;font-size:13px;height:32px;gap:5px}.timer #guide{padding:5px}.timer #guide svg{width:17px}
+.intro{padding:18px 1px 15px;gap:6px}h1{font-size:22px}.metrics{font-size:12px;gap:7px}.metrics span+span:before{margin:0 7px 2px 0;width:3px;height:3px}.btn{padding:0 12px;font-size:14px}.btn.small{font-size:13px;padding:0 10px}.panel{border-radius:10px}
+.qhead{padding-block:15px}.qhead .line{gap:7px}.qhead .number{font-size:17px}.qtype{font-size:11px;padding:5px 6px}.qmarks{font-size:12px}.body{padding-block:18px}.stem{font-size:18px;line-height:1.4}.hint{font-size:13px}
+.option{gap:8px;font-size:15px;padding:12px;min-height:50px}.option .letter{font-size:14px}.choices{margin-top:15px;gap:9px}.marker{width:17px;height:17px}.tools{margin-top:16px;gap:5px}
+.qfoot{padding-block:15px}.qfoot .btn{min-width:0;padding:0 12px}.qfoot .muted{font-size:12px}
+.bank{padding:10px;gap:7px 8px}.bank .key-tag{font-size:13px;gap:6px}.bank b{min-width:19px;height:20px;font-size:12px}.pair{display:block;padding:12px 0}.letters{margin-top:9px;gap:6px}.pick{min-width:0;flex:1;height:37px}.match .tools{margin-top:7px}
+#report{padding-block:18px}.scorebox{display:block;padding-bottom:12px}.score{text-align:left;font-size:30px}.metric{font-size:12px}.summary{gap:6px}td,th,#modalbody td,#modalbody th{font-size:12px;padding:8px 4px}.modalcontent{padding:18px 16px}.navhead h2{font-size:16px}.grid{gap:5px 4px}.cell{font-size:12px;height:31px}.reportlinks{gap:8px}
+#response{padding:12px}.legend{gap:10px}
+}
+@media(max-width:480px){#timerBtn .extra,#mobileMap .extra{display:none}#timerBtn svg{height:13px;width:13px}.timer{gap:8px}.qhead .line{max-width:245px}.qmarks{display:block}.btn.small#flag{padding:0 8px;font-size:12px;gap:5px}.qhead{gap:3px}.btn.small#flag svg{width:15px}.navmain{padding:14px 12px}.navhead .filter select{max-width:118px}}
+@media(max-width:390px){.brand .logo{width:21px}.brand{font-size:13px}.timer{gap:5px}.btn.small#flag .flagtext{display:none}.metrics{gap:5px}.qtype{font-size:10px}.qhead .number{font-size:16px}#digits{font-size:15px}.metrics span+span:before{margin-inline-end:5px}.legend{gap:8px}.navhead h2{font-size:15px}.summary{grid-template-columns:1fr 1fr}.cell{height:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 36 40" aria-hidden="true">
+        <path d="M18 2 34 11 18 20 2 11Z" fill="#6a9ed8" stroke="none"/>
+        <path d="M2 11 18 20V38L2 29Z" fill="#315882" stroke="none"/>
+        <path d="M18 20 34 11V29L18 38Z" fill="#234466" stroke="none"/>
+        <path d="M18 2 34 11V29L18 38 2 29V11ZM2 11 18 20 34 11M18 20V38M10 6.5 26 15.5V33.5M10 33.5V15.5L26 6.5M2 20 18 29 34 20"/>
+      </svg>
+      <strong>COMP3033J</strong><span class="separ"></span><span class="subject">Computer Graphics</span>
+    </div>
+    <div class="timer">
+      <button id="guide" data-act="guide" aria-label="Exam guide and settings"><i data-symbol="book"></i><span>Exam guide</span></button>
+      <span class="separ"></span>
+      <div id="digits" role="timer" aria-label="Time remaining"><i data-symbol="clock"></i><span id="clock">02:15:00</span></div>
+      <button id="timerBtn" class="btn small" data-act="timer">Start timer</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <div class="intro-left">
+      <h1>Final practice exam</h1>
+      <div class="metrics"><span>90 questions</span><span>200 marks</span><span>135 minutes</span></div>
+    </div>
+    <span id="saveState"></span>
+    <button class="btn small" id="mobileMap" data-act="map" aria-label="Open question navigator" aria-controls="navigator" aria-expanded="false"><i data-symbol="grid"></i><span class="extra">Questions</span><span id="mobileCount" class="badge">0/90</span></button>
+  </div>
+  <div class="layout">
+    <main>
+      <section id="sheet" class="panel" aria-labelledby="qnumber"></section>
+      <section id="report" class="panel" hidden aria-label="Exam results"></section>
+      <div class="more" id="helpBar"><kbd>←</kbd><kbd>→</kbd> Move between questions &nbsp;·&nbsp; <kbd>F</kbd> Toggle flag</div>
+    </main>
+    <div id="backdrop" data-act="closeMap"></div>
+    <aside class="panel" id="navigator" aria-labelledby="navtitle">
+      <div class="navmain">
+        <div class="row navhead">
+          <h2 id="navtitle">Question navigator</h2>
+          <div class="line">
+            <div class="filter"><select id="filter" aria-label="Filter questions"></select><i data-symbol="down"></i></div>
+            <button class="iconbtn" id="closeMap" aria-label="Close question navigator" data-act="closeMap"><i data-symbol="x"></i></button>
+          </div>
+        </div>
+        <div class="row stats"><div id="progress"></div><button id="flagCount" data-act="flags"></button></div>
+        <div class="track"><div id="fill"></div></div>
+        <div id="numbers"></div>
+        <div class="legend" id="legend"></div>
+        <button id="resetFilter" data-act="all" hidden>Show all questions</button>
+      </div>
+      <div class="navend"><button class="btn dark" id="submit" data-act="submit"></button></div>
+    </aside>
+  </div>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="modalcontent">
+    <div class="row"><h2 id="modalTitle" class="modalTitle"></h2><button class="iconbtn" aria-label="Close window" data-act="close"><i data-symbol="x"></i></button></div>
+    <div id="modalbody"></div><div class="modalfoot" id="modalfoot"></div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Enable JavaScript in a browser to use this offline practice exam.</noscript>
+<script id="question-data" type="application/json">[{"type":"single","w":"4","p":"43–46","q":"Why does a flat-shaded cube typically use 24 vertex records when it has only 8 distinct corner positions?","opts":["Each face must be divided into four separate triangles.","The x, y and z coordinates require separate vertex records.","An index can only be used once in a mesh.","Each face meeting at a corner needs its own normal."],"key":"D","why":"立方体相交的三个面各有不同的法线（Face Normal）。每条顶点记录只保存一条法线，所以每个角需要三条记录，合计 8 × 3 = 24 条。"},{"type":"single","w":"14","p":"30–31","q":"Neighbouring shader invocations in the same execution group take different paths through an if statement. What may happen as a result?","opts":["Each path automatically runs on a separate GPU.","The GPU may need to execute the paths in turn, reducing parallel efficiency.","The application must issue an extra draw call for each path.","The two paths are averaged before the shader runs."],"key":"B","why":"同组调用走不同分支时，硬件可能分开执行各条路径，部分执行单元需要等待。这就是分支发散（Branch divergence）。"},{"type":"single","w":"3","p":"10–12","q":"The ends of a line segment have RGB values (1, 0, 0) and (0, 0, 1). What is the colour halfway along the segment using linear interpolation?","opts":["(0, 0.5, 0.5)","(1, 0, 1)","(0.5, 0, 0.5)","(0.5, 0.5, 0)"],"key":"C","why":"中点的插值参数 t = 0.5。线性插值（Linear Interpolation）让两个端点各占一半，红、蓝分量各为 0.5，绿色仍为 0。"},{"type":"single","w":"13","p":"26–28","q":"A red fragment with an opacity of 0.25 is drawn over an opaque blue pixel. Using standard source-alpha blending, what is the resulting RGB value?","opts":["(0.25, 0, 0.75)","(1, 0, 1)","(0.25, 0, 0.25)","(0.75, 0, 0.25)"],"key":"A","why":"源颜色（Source）红色的权重为 α = 0.25，原颜色（Destination）蓝色的权重为 1 − α = 0.75，所以结果为 (0.25, 0, 0.75)。"},{"type":"single","w":"14","p":"6–8, 20","q":"A camera moves around a statue whose mesh and texture remain unchanged. Which approach best reduces data transfers across the CPU–GPU bus?","opts":["Sort the triangles by depth on the CPU before each upload.","Upload the statue again whenever its screen position changes.","Keep the mesh and texture in VRAM and update the camera matrices.","Rebuild the texture whenever the viewing direction changes."],"key":"C","why":"相邻帧中静态模型的数据可以复用，这叫帧间一致性（Inter-frame coherence）。相机移动时更新相关矩阵即可，模型和纹理可以保留在显存中。"},{"type":"single","w":"11","p":"20–22, 37","q":"A shiny ball has a broad highlight. Which StandardMaterial property should be increased to make the highlight tighter while leaving the ball’s diffuse colour unchanged?","opts":["emissiveColor","alpha","ambientColor","specularPower"],"key":"D","why":"镜面指数（specularPower）增大时，偏离最佳反射方向的亮度下降更快，所以高光更集中。"},{"type":"single","w":"14","p":"5","q":"A scene takes 20 ms to render each frame. If the frame time remains constant, approximately how many frames can be rendered per second?","opts":["50 fps","100 fps","60 fps","20 fps"],"key":"A","why":"一秒有 1000 ms。每帧用 20 ms，一秒就能完成 1000 ÷ 20 = 50 帧。帧时间（Frame time）越短，帧率越高。"},{"type":"single","w":"3","p":"21–23","q":"A triangle's vertices are ordered anticlockwise in a 2D coordinate system with y increasing upwards. Where is a point strictly inside the triangle relative to its three directed edges?","opts":["To the left of exactly two edges.","To the left of all three edges.","On the line containing at least one edge.","To the right of all three edges."],"key":"B","why":"沿逆时针（Counterclockwise）顺序走过三条边时，三角形内部始终在左侧。若改成顺时针，内侧就变为右侧。"},{"type":"single","w":"12","p":"29–32","q":"What does a light-sensitive cell in an image sensor measure during an exposure?","opts":["The intensity at an infinitely small point at the centre of the cell.","The distance from the camera to the nearest surface.","The light collected over the area of the cell.","The direction of the normal at the visible surface."],"key":"C","why":"传感器单元（Sensor cell）具有实际面积，曝光时会收集落到整个单元上的光。它的输出反映该范围的累积光量。"},{"type":"single","w":"11","p":"19–21, 23–24","q":"Which statement best distinguishes the specular reflection used for a glossy material from perfect mirror reflection?","opts":["Glossy reflection reaches the viewer only when the viewing direction equals the surface normal.","Glossy reflection can spread around the perfect reflection direction.","Glossy reflection has the same intensity in all viewing directions.","Glossy reflection is determined only by the colour of the environment."],"key":"B","why":"理想镜面反射（Perfect reflection）沿精确的反射方向传播。有光泽的表面在这个方向附近的一小段角度内仍可产生较强的镜面反射（Specular reflection）。"},{"type":"single","w":"2","p":"Linear Algebra · 28–30","q":"Which vector has the same direction as (3, 4, 0) and a magnitude of 1?","opts":["(0.6, 0.8, 0)","(−0.6, −0.8, 0)","(1.5, 2, 0)","(0.8, 0.6, 0)"],"key":"A","why":"原向量长度为 √(3² + 4²) = 5。归一化（Normalisation）时将每个分量除以 5，得到 (0.6, 0.8, 0)。"},{"type":"single","w":"4","p":"12–13","q":"A modeller places a cylinder through a solid block to create a round hole. Which Constructive Solid Geometry operation produces the required result?","opts":["Take the union of the block and the cylinder.","Subtract the block from the cylinder.","Take the intersection of the block and the cylinder.","Subtract the cylinder from the block."],"key":"D","why":"构造实体几何（CSG）中的差集（Subtraction）保留第一个实体，挖去与第二个实体重叠的部分。要留下带孔的方块，就从方块中减去圆柱。"},{"type":"single","w":"10","p":"48","q":"An animated door should start moving slowly, speed up and then slow down as it closes. What can control how the motion progresses between keyframes?","opts":["A change to the pivot alone.","A change to the frame buffer resolution.","A second copy of the door mesh.","An easing function."],"key":"D","why":"缓动函数（Easing function）改变插值进度随时间的分布，可以让动作平滑起步、逐渐停止。改变旋转支点会改变运动轨迹。"},{"type":"single","w":"1","p":"History · 22","q":"In deferred shading, why are surface properties such as colour, normal and position first stored in a G-buffer?","opts":["To let a later pass calculate lighting for the visible surfaces.","To store several previous frames for motion estimation.","To determine the order in which the model's vertices must be transformed.","To replace all the textures on a mesh with one colour."],"key":"A","why":"延迟着色（Deferred Shading）先把可见表面的属性写入 G-buffer，再用这些数据集中计算光照，从而分开几何处理和光照计算。"},{"type":"single","w":"12","p":"21–24","q":"Under simple colour modulation, yellow light (1, 1, 0) falls on a cyan surface (0, 1, 1). Which colour is reflected?","opts":["Yellow","White","Green","Blue"],"key":"C","why":"颜色调制（Colour modulation）把光源与表面的 RGB 对应分量相乘，得到 (0, 1, 0)。两者共有的分量只有绿色。"},{"type":"single","w":"6–7","p":"61–63","q":"A viewport fills an 800 × 600 canvas and starts at (0, 0). Where does the point (0, 0) in normalised device coordinates map on the canvas?","opts":["(400, 600)","(800, 600)","(400, 300)","(0, 0)"],"key":"C","why":"NDC 的横纵坐标都从 −1 到 1，原点位于正中。视口（Viewport）宽高分别取一半，得到 (400, 300)。"},{"type":"single","w":"10","p":"63–65","q":"A character’s face texture is sampled just beyond its right edge. Which addressing choice would extend the edge colour without repeating the face?","opts":["Repeat the image along U.","Increase the number of texels in the source image.","Use the nearest mipmap level.","Clamp the U coordinate to the edge."],"key":"D","why":"U 控制水平方向，边缘钳制（Clamp to edge）把越界的 U 限制到边缘。重复模式（Repeat）会从图像另一边重新取样。"},{"type":"single","w":"6–7","p":"26","q":"A viewer should be able to orbit a sculpture while the camera continues to point at its centre. Which Babylon.js camera is designed for this interaction?","opts":["A fixed camera with an unchanged view matrix","ArcRotateCamera","UniversalCamera","FreeCamera"],"key":"B","why":"ArcRotateCamera 用两个角度和一个半径描述相机绕目标的位置，适合绕模型观察。FreeCamera 和 UniversalCamera 更常用于第一人称移动。"},{"type":"single","w":"13","p":"20–21, 45–47","q":"Two opaque surfaces are extremely close together. As the camera moves, patches of one appear to flicker through the other. What is the most likely cause?","opts":["A low resolution in the colour buffer.","Insufficient precision in the depth buffer.","A low colour depth in the texture.","An incorrect order for blending translucent objects."],"key":"B","why":"深度量化（Depth quantisation）可能使很接近的表面得到相同的存储深度，产生深度冲突（Z-fighting），表现为斑块交替闪烁。"},{"type":"single","w":"12","p":"25","q":"A renderer needs to add the light contributed by two lamps. Which representation should it use for this calculation?","opts":["Linear RGB","CMYK values","HSV coordinates","Gamma-encoded RGB"],"key":"A","why":"在线性 RGB（Linear RGB）中，数值和光强成正比，两个光源的贡献可直接相加。显示用的伽马编码（Gamma encoding）改变了这种比例关系。"},{"type":"single","w":"3","p":"Bresenham · 1","q":"Bresenham’s algorithm draws a line from left to right with a slope between 0 and 1. What does the decision parameter determine at each step?","opts":["Whether to stay on the current row or move up one row.","How bright to make each of the two candidate pixels.","How much to change the slope of the line.","Whether to advance one or two columns."],"key":"A","why":"对于这条缓坡直线，x 每步增加 1。决策参数（Decision Parameter）决定 y 保持不变还是增加 1，从而选择更靠近理想直线的像素。"},{"type":"single","w":"4","p":"99–100, 105–108","q":"A point P and a direction vector v are written in homogeneous coordinates. Which choice of w allows a translation matrix to move P while leaving v unchanged?","opts":["Both P and v have w = 0.","P has w = 0 and v has w = 1.","P has w = 1 and v has w = 0.","Both P and v have w = 1."],"key":"C","why":"齐次坐标（Homogeneous Coordinates）中，平移量会乘以 w。点通常取 w = 1，方向向量取 w = 0，所以平移只改变点的位置。"},{"type":"single","w":"11","p":"55–56","q":"What information is stored at each location in a standard shadow map?","opts":["The depth of the nearest surface as seen from the camera.","The depth of the nearest surface as seen from the light.","The final colour of the shadow as seen from the camera.","The intensity of the light reflected towards the viewer."],"key":"B","why":"阴影贴图（Shadow Map）从光源视角记录最近的表面深度。若待检测点在同一方向上更远，就说明有表面挡住了直射光。"},{"type":"single","w":"6–7","p":"27–29, 32","q":"A Babylon.js camera uses orthographic projection. Which change makes a centred object appear larger on the same canvas without changing the model?","opts":["Decrease the camera’s field-of-view angle.","Increase the distance to the far clipping plane.","Move the camera closer along its viewing direction.","Narrow the orthographic bounds around the centre of the view."],"key":"D","why":"正交投影（Orthographic Projection）用左右上下边界决定可见范围。缩小范围就能放大画面，沿视线靠近物体或调整透视视场角（FOV）都不产生这种效果。"},{"type":"single","w":"11","p":"38","q":"Which statement correctly describes the difference between Gouraud shading and Phong shading?","opts":["Gouraud interpolates vertex colours, while Phong interpolates normals and evaluates lighting at each fragment.","Gouraud interpolates normals, while Phong interpolates the final vertex colours.","Gouraud uses one constant colour per face, while Phong calculates colours only at the vertices.","Both interpolate the final vertex colours, but only Phong uses a depth buffer."],"key":"A","why":"Gouraud Shading 在顶点计算光照后插值颜色。Phong Shading 先插值法线，再逐片元计算光照，因此更能表现三角形内部的小块高光。"},{"type":"single","w":"3","p":"25–29","q":"A point lies halfway along edge BC of triangle ABC. Which set of barycentric weights corresponds to the vertices A, B and C, in that order?","opts":["(0.5, 0, 0.5)","(0, 0.5, 0.5)","(1, 0, 0)","(0.5, 0.5, 0)"],"key":"B","why":"在边 BC 上，对面顶点 A 的重心权重（Barycentric Weight）为 0。中点到 B 和 C 的距离相同，所以两个端点各占 0.5。"},{"type":"single","w":"13","p":"58","q":"In a select-and-operate interface, an object gains a coloured outline immediately after the user clicks it. What is the primary purpose of the outline?","opts":["To define the region in which the cursor can move.","To prevent the user from interacting with other windows.","To confirm that the next command has already been applied.","To show which object the next command will affect."],"key":"D","why":"选中后高亮（Highlight）提供视觉反馈（Visual Feedback），让用户在执行命令前确认操作对象。执行操作后，界面还会更新以展示结果。"},{"type":"single","w":"12","p":"17–20, 38–39","q":"A printer applies yellow ink to white paper. In the ideal subtractive colour model, which component of white light does the ink absorb?","opts":["Blue","Red and green","Red","Green"],"key":"A","why":"减色混合（Subtractive Mixing）中，黄色墨水吸收蓝光，红光和绿光被反射回来，所以纸面呈现黄色。"},{"type":"single","w":"13","p":"32–37","q":"Why can averaging samples taken at different positions within a pixel smooth the edge of a triangle?","opts":["It increases the number of triangles along the edge.","It raises the precision of the depth values stored for the pixel.","It estimates how much of the pixel the triangle covers.","It makes all samples use the colour at the pixel centre."],"key":"C","why":"像素内不同位置的采样可以估计覆盖率（Coverage）。边缘像素若只有部分采样点落在三角形内，平均颜色就能表现这种部分覆盖，减轻锯齿。"},{"type":"single","w":"4","p":"50–53, 60","q":"A cylinder’s curved side looks faceted. How can its lighting be made smoother without changing its geometry?","opts":["Reverse the winding order of every triangle on the side.","Give each side vertex an outward normal pointing away from the cylinder’s axis.","Use the same upward-pointing normal for every vertex on the side.","Give every triangle a single normal perpendicular to its flat face."],"key":"B","why":"圆柱侧面的平滑法线（Smooth Normals）沿半径向外，并垂直于圆柱轴。相邻顶点之间插值法线可以让明暗平滑过渡，三角形数量和轮廓保持不变。"},{"type":"tf","w":"6–7","p":"32","q":"In Babylon.js, the field of view specified by camera.fov is measured in degrees.","opts":["True","False"],"key":"B","why":"camera.fov 使用弧度（Radians），默认描述垂直视场角（Vertical field of view）。"},{"type":"tf","w":"11","p":"52–53","q":"In ray tracing, a shadow ray from a surface point towards a point light tests whether an object blocks the path to that light.","opts":["True","False"],"key":"A","why":"阴影光线（Shadow ray）从表面点指向光源。若中间有不透明遮挡物，该光源的直射光就到不了这个点。"},{"type":"tf","w":"2","p":"Linear Algebra · 13–22","q":"If P and Q are points, subtracting P from Q gives the displacement vector from P to Q.","opts":["True","False"],"key":"A","why":"两点相减得到位移向量（Displacement vector）。从起点 P 出发加上 Q − P 正好到达终点 Q。"},{"type":"tf","w":"6–7","p":"33–35, 61–66, 120","q":"Clipping discards an entire triangle whenever one of its vertices lies outside the viewing frustum.","opts":["True","False"],"key":"B","why":"裁剪（Clipping）可以在边与视锥面的交点生成新顶点，保留三角形处于视锥内的部分。"},{"type":"tf","w":"12","p":"45","q":"Two displays with the same pixel resolution must have the same colour gamut.","opts":["True","False"],"key":"B","why":"分辨率（Resolution）说明像素数量，色域（Gamut）指设备能显示的颜色集合。像素数量相同的设备仍可能有不同的色域。"},{"type":"tf","w":"10","p":"22–24, 27–36","q":"A child object can change its world position even when its local transformation relative to its parent stays the same.","opts":["True","False"],"key":"A","why":"子节点的世界变换（World transformation）包含父节点的变换。例如上臂旋转时，手相对于前臂的位置不变也会随之移动。"},{"type":"tf","w":"14","p":"10, 15, 17, 24, 31","q":"A high triangle count alone is enough to prove that vertex processing is the main rendering bottleneck.","opts":["True","False"],"key":"B","why":"帧时间还会受 CPU 提交命令、数据传输、片元着色等因素影响。性能分析（Profiling）可以确定哪个阶段最费时。"},{"type":"tf","w":"13","p":"28","q":"For conventional source-alpha blending, translucent surfaces are normally drawn from nearest to farthest after the opaque objects.","opts":["True","False"],"key":"B","why":"常规 Alpha Blending 先绘制不透明物体，再将半透明表面从远到近（Back-to-front）叠加，让前景混入已经画好的背景。"},{"type":"tf","w":"6–7","p":"9–14","q":"A ray tracer can generate another ray when a viewing ray strikes a reflective surface.","opts":["True","False"],"key":"A","why":"光线追踪（Ray tracing）在视线与表面相交处可以沿反射方向发出新的光线，用于确定反射中可见的物体。"},{"type":"tf","w":"14","p":"19","q":"Replacing a distant tree with an imposter can reduce geometry processing even if more texture samples are needed per fragment.","opts":["True","False"],"key":"A","why":"Imposter 可以用两个三角形组成的四边形代替复杂树模型。按视角混合多张图片可能增加片元的纹理采样成本。"},{"type":"tf","w":"6–7","p":"36","q":"A projected triangle smaller than one pixel can still produce a fragment if it covers a sample position.","opts":["True","False"],"key":"A","why":"是否产生片元取决于采样点覆盖（Sample coverage）。面积小于一个像素的三角形仍可能覆盖采样点。"},{"type":"tf","w":"14","p":"25–29","q":"A shader uniform must keep the same value across all draw calls in a single frame.","opts":["True","False"],"key":"B","why":"Uniform 在同一次绘制调用（Draw call）中保持不变。同一帧内绘制不同物体时可以在调用之间更新矩阵等参数。"},{"type":"tf","w":"2","p":"Linear Algebra · 33","q":"Three non-zero, mutually perpendicular vectors of different lengths form an orthonormal basis in 3D.","opts":["True","False"],"key":"B","why":"相互垂直只保证正交（Orthogonal）。标准正交基（Orthonormal Basis）还要求每个向量的长度都为 1。"},{"type":"tf","w":"14","p":"7","q":"A higher memory bandwidth necessarily means a shorter wait for the first byte of data.","opts":["True","False"],"key":"B","why":"带宽（Bandwidth）衡量单位时间的传输量。首字节等待时间属于延迟（Latency），带宽提高不能保证延迟降低。"},{"type":"tf","w":"10","p":"74–75","q":"When a texture modulates a lit surface, the resulting colour can depend on both the texture and the lighting calculation.","opts":["True","False"],"key":"A","why":"调制（Modulate）把纹理颜色与光照结果结合，替换（Replace）则直接使用纹理颜色。"},{"type":"tf","w":"4","p":"124–125","q":"A cycle of overlapping triangles can prevent the painter’s algorithm from finding a correct back-to-front order for the whole triangles.","opts":["True","False"],"key":"A","why":"若三个三角形依次挡住下一个并形成循环遮挡（Cyclic Overlap），整片三角形无法排成正确的先后顺序。这是画家算法（Painter’s Algorithm）的局限。"},{"type":"tf","w":"14","p":"22–24","q":"Rendering 100 instances of the same mesh in a single draw call reduces the number of triangles in each instance.","opts":["True","False"],"key":"B","why":"实例化（Instancing）让同一份几何数据用于多次绘制，减少 CPU 提交命令的开销。每个实例的几何细节保持不变。"},{"type":"tf","w":"4","p":"94, 109–114","q":"Rotating an object about the world origin and then translating it always gives the same result as performing the two operations in reverse order.","opts":["True","False"],"key":"B","why":"矩阵乘法通常不满足交换律（Commutativity）。物体先远离原点再绕原点转，会连位置一起转动，和先转后移的结果可能不同。"},{"type":"tf","w":"10","p":"63–65, 77–78, 81","q":"A texture can repeat in the horizontal direction while being clamped to the edge in the vertical direction.","opts":["True","False"],"key":"A","why":"纹理的 U 和 V 可分别设置寻址方式（Addressing mode）。例如水平方向选 Repeat，竖直方向选 Clamp。"},{"type":"tf","w":"13","p":"Refresh Rate · 1","q":"If a game produces 30 frames per second on a 60 Hz monitor, the monitor can display the same rendered frame on two successive refreshes.","opts":["True","False"],"key":"A","why":"帧率（FPS）表示每秒生成的新画面数，刷新率（Hz）表示屏幕每秒刷新次数。稳定的 30 FPS 配合 60 Hz 时，一帧可显示两次。"},{"type":"match","w":"6–7","p":"19, 64–65","q":"Match each change of coordinate system to the operation that performs it.","opts":["View transformation","Back-face culling","Perspective division","Projection transformation","Model transformation","Rasterisation","Viewport transformation"],"key":"EADC","why":"模型矩阵（Model）把物体放进世界，观察矩阵（View）把世界转到相机坐标，投影矩阵（Projection）输出裁剪坐标。再除以 w 才得到 NDC。","items":["Object space to world space","World space to camera space","Camera space to clip space","Clip space to normalised device coordinates"]},{"type":"match","w":"11","p":"17, 20–27, 30","q":"Match each appearance to the responsible term in the Phong lighting model.","opts":["Absorption","Refraction","Emission","Attenuation","Diffuse reflection","Ambient reflection","Specular reflection"],"key":"GFCE","why":"镜面项（Specular）形成随视角改变的高光，环境项（Ambient）近似背景反射，自发光项（Emission）独立于入射光。漫反射项（Diffuse）体现受光面的朝向。","items":["A glossy highlight that moves as the viewer moves","A uniform approximation to light reflected by the surroundings","Light given off by the surface itself","Matt shading that varies with the angle of the incoming light"]},{"type":"match","w":"14","p":"26–29","q":"Match each example in a WebGL shader with the term that best describes it.","items":["A mesh supplies a different local position for each vertex.","A single time value is shared throughout one draw call.","A normal is passed from the vertex stage and interpolated across a triangle.","A shader calculates stripes from a surface position using a sine function."],"opts":["Procedural pattern","Uniform","Varying","Index buffer","Stencil value","Attribute","Depth buffer"],"key":"FBCA","why":"Attribute 是逐顶点输入，Uniform 是一次绘制共享的参数，Varying 是插值传递的值。用位置和数学函数生成条纹属于程序化图案。"},{"type":"match","w":"3","p":"4, 8, 17, 20–23","q":"Match each approach to drawing lines or filling triangles with its characteristic operation.","items":["Evaluate y = mx + c as x increases along a shallow line.","Vary t from 0 to 1 to move between the endpoints of a segment.","Fill a triangle one row at a time between its edge intersections.","Check whether a sample lies on the interior side of each directed edge."],"opts":["Back-face culling","Depth test","Half-plane test","Explicit line drawing","Scan-line filling","Parametric line drawing","Perspective division"],"key":"DFEC","why":"显式画线（Explicit）直接计算 y，参数式（Parametric）改变 t。扫描线填充（Scan-line Filling）逐行填充，半平面测试（Half-plane Test）判断采样点位于各边的哪一侧。"},{"type":"match","w":"12","p":"57–58","q":"Match each observation to the depth cue it illustrates.","items":["A nearby fence appears to move faster than distant hills as the observer travels sideways.","The left and right eyes see slightly different views of the same scene.","One object hides part of the outline of another.","Both eyes turn inwards to look at a nearby object."],"opts":["Occlusion","Binocular parallax","Perspective","Convergence","Motion parallax","Known size","Accommodation"],"key":"EBAD","why":"移动视点带来的相对位移叫运动视差（Motion parallax），左右眼的视图差异叫双眼视差（Binocular parallax）。遮挡（Occlusion）说明前后关系，双眼向内转动叫会聚（Convergence）。"},{"type":"match","w":"6–7","p":"66, 72, 75–79, 90","q":"Match each task to the pipeline stage that carries it out in WebGL.","opts":["Viewport transformation","Fragment shader","Primitive assembly","Vertex shader","Depth test","Blending","Rasterisation"],"key":"DCGB","why":"顶点着色器（Vertex shader）先变换顶点，图元装配（Primitive assembly）将顶点组装为三角形，光栅化生成片元，片元着色器（Fragment shader）计算其颜色。","items":["Compute the clip-space position of an input vertex.","Group a sequence of vertices into triangles.","Determine which sample positions a projected triangle covers.","Use an interpolated texture coordinate to look up a surface colour."]},{"type":"match","w":"13","p":"15–23","q":"Match each task to the corresponding operation in the classic OpenGL pipeline.","items":["Keep fragments inside a rectangular window region.","Cut out the transparent parts of a leaf by comparing opacity with a threshold.","Restrict drawing to a star-shaped mask already stored in the frame buffer.","Reject an incoming fragment if a nearer opaque surface is already stored at that sample."],"opts":["Alpha test","Dithering","Scissor test","Stencil test","Alpha blending","Depth test","Colour masking"],"key":"CADF","why":"Scissor Test 检查矩形范围，Alpha Test 比较不透明度阈值，Stencil Test 检查遮罩，Depth Test 比较深度。Alpha Blending 会混合新旧颜色。"},{"type":"match","w":"11","p":"33–36","q":"Match each lighting requirement to the most suitable Babylon.js light type.","opts":["StandardMaterial","DirectionalLight","PointLight","SpotLight","PBRMaterial","HemisphericLight","ShadowGenerator"],"key":"CBDF","why":"点光源（Point）从一点向各方向发光，方向光（Directional）使用平行光线。聚光灯（Spot）限制在锥形范围，半球光（Hemispheric）可区分天空和地面的颜色。","items":["A small bulb shining in all directions","Sunlight approximated by parallel rays","A torch with an adjustable cone angle","A fill light with separate sky and ground colours"]},{"type":"match","w":"14","p":"5–8, 24","q":"Match each performance measurement with what it describes.","items":["The time allowed to produce one frame at a target frame rate.","The delay before the first byte arrives.","The amount of data a link can carry per second.","The number of frames actually produced per second."],"opts":["Refresh rate","Draw call count","Frame rate","Triangle count","Latency","Bandwidth","Frame budget"],"key":"GEFC","why":"帧预算（Frame budget）是每帧允许的时间。Latency 看等待多久，Bandwidth 看每秒传多少。Frame rate 衡量实际生成的帧数，Refresh rate 衡量屏幕刷新次数。"},{"type":"match","w":"4","p":"21–28","q":"Match each description with the correct regular solid.","items":["Exactly four faces, all equilateral triangles","Twelve regular pentagonal faces","Eight equilateral triangular faces","Twenty equilateral triangular faces"],"opts":["Tetrahedron","Icosahedron","Hexahedron","Octahedron","Pentagonal prism","Square pyramid","Dodecahedron"],"key":"AGDB","why":"正多面体（Platonic Solids）的英文前缀表示面数。Tetra、Octa、Dodeca、Icosa 分别对应 4、8、12、20，正十二面体的每个面是正五边形。"},{"type":"match","w":"14","p":"3–4","q":"Match each example with the optimisation principle used in the lecture.","items":["Calculate a mesh once and reuse it in later frames.","Eliminate redundant copies of vertex data.","Skip objects that cannot be seen.","Run many independent calculations in parallel on the GPU."],"opts":["Project","Remove","Repeat","Discard","Exploit","Interpolate","Composite"],"key":"CBDE","why":"讲义中的 Repeat 指复用已有结果，Remove 指去掉冗余数据，Discard 指略过不需要画的内容，Exploit 指利用硬件并行能力。"},{"type":"match","w":"1","p":"History · 14–15, 25, 28","q":"Match each rendering technique with the idea it uses.","items":["Keep a depth value at each pixel to resolve visibility.","Recursively divide space with planes to organise geometry.","Follow rays from the eye and spawn further rays for reflections.","Use motion vectors and previous frames to reconstruct a higher-resolution image with a neural network."],"opts":["Ray tracing","DLSS","Gouraud shading","Back-face culling","Z-buffering","BSP tree","Texture mapping"],"key":"EFAB","why":"Z-buffer 逐像素比较深度，BSP 用平面递归划分空间。Ray tracing 沿光线追踪交点，DLSS 则利用运动向量和历史帧重建高分辨率图像。"},{"type":"match","w":"4","p":"61, 78–83","q":"Match each change to a model with the transformation that produces it.","items":["Move every point by the same displacement.","Turn a model through an angle about a fixed axis.","Double the width while leaving the height and depth unchanged.","Slide the top of a box sideways in proportion to height, keeping the base fixed."],"opts":["Rotation","Translation","Shearing","Non-uniform scaling","Reflection","Uniform scaling","Orthographic projection"],"key":"BADC","why":"平移（Translation）给每个点相同位移，旋转（Rotation）绕轴转动。只改变宽度属于非均匀缩放（Non-uniform Scaling），按高度横向错动属于剪切（Shearing）。"},{"type":"match","w":"12","p":"33–37, 47, 56","q":"Match each device or technique to its operating principle.","items":["Stores a charge for each pixel before transferring the image data.","Sends out microwaves and detects the returning signal.","Uses a chemical process to develop exposed crystals into an image.","Projects an image by tilting an array of tiny mirrors."],"opts":["Film photography","Lidar","Vector display","CCD sensor","Radar","E-Ink display","DLP projector"],"key":"DEAG","why":"CCD 先把光信号转换成电荷，Radar 发射微波并检测回波。胶片（Film）依靠化学显影，DLP 投影仪依靠微镜（Micromirrors）调节出射光。"},{"type":"match","w":"13","p":"38–49","q":"Match each visual effect to its intended result.","items":["A fast-moving ball appears stretched along its path during an exposure.","Distant mountains gradually fade towards the colour of the surrounding air.","A subject remains sharp while the foreground and background are out of focus.","A decal receives a small depth adjustment to prevent flickering against a wall surface."],"opts":["Dithering","Motion blur","Alpha testing","Texture filtering","Polygon offset","Depth of field","Fog"],"key":"BGFE","why":"运动模糊（Motion blur）综合一段时间内的位置，雾（Fog）使远景淡化，景深（Depth of field）决定清晰的距离范围。多边形偏移（Polygon offset）让重叠表面的深度稍有差别。"},{"type":"match","w":"10","p":"82","q":"Match each intended effect to the appropriate Babylon.js texture property.","opts":["diffuseTexture","bumpTexture","opacityTexture","reflectionTexture","emissiveTexture","specularColor","ambientColor"],"key":"ABCE","why":"漫反射贴图（Diffuse texture）给出表面颜色，凹凸贴图（Bump texture）改变光照计算使用的法线。透明度贴图控制可见程度，自发光贴图标出自身发亮的区域。","items":["Paint the surface with a coloured fabric pattern.","Vary the shading normals to suggest small ridges.","Control how transparent different parts of a leaf are.","Make a sign appear luminous even without an external light."]},{"type":"match","w":"6–7","p":"Culling · 1–3","q":"Match each reason for skipping geometry to the appropriate culling technique.","opts":["Level of detail","Back-face culling","Occlusion culling","Depth sorting","Texture filtering","Frustum culling","Small-primitive culling"],"key":"BFCG","why":"背面剔除看朝向，视锥剔除看物体是否完全在视野外，遮挡剔除看前方有无阻挡。小图元剔除（Small-primitive culling）依据投影面积等条件跳过极小的图元。","items":["A face on a closed solid points away from the camera.","The entire bounding box lies beyond the left viewing plane.","An opaque wall completely hides a mesh within the view.","A projected triangle falls below a chosen screen-area threshold."]},{"type":"match","w":"14","p":"11–19","q":"Match each game or engine with the optimisation used as its example in the lectures.","items":["Traverse a BSP tree built from a 2D map to draw walls from front to back.","Use a 3D BSP tree with a potentially visible set for each leaf.","Speed up vector normalisation with the constant 0x5F3759DF.","Replace distant trees with textured quads showing view-dependent images."],"opts":["Sketchpad","Quake (1996)","Quake III Arena (1999)","Unreal Engine","Logo","Doom (1993)","IRIS GL"],"key":"FBCD","why":"Doom 用二维 BSP 排序墙壁，Quake 将 BSP 扩展到三维并加入潜在可见集合（PVS）。Quake III 用快速平方根倒数加速归一化，Unreal 的 Imposter 用贴图四边形代替远景模型。"},{"type":"match","w":"12","p":"48–56","q":"Match each display technology to the way it produces an image.","items":["An electron beam excites phosphors on the screen.","A backlight passes through electrically controlled liquid crystals.","Organic materials in individual pixels emit light when current flows.","Charged particles move inside tiny capsules to form a reflective image."],"opts":["DLP projector","E-Ink","LCD","Plasma","MicroLED","CRT","OLED"],"key":"FCGB","why":"CRT 用电子束激发荧光粉，LCD 控制背光的透过量。OLED 的有机发光材料能自行发光，E-Ink 则通过移动带电颗粒改变反射的光。"},{"type":"match","w":"13","p":"3–10, 22–23","q":"Match each rendering task to the technique that directly performs it.","items":["Display one frame while the next frame is drawn into a second colour buffer.","Keep separate front and back colour buffers for each eye.","Combine a rendered foreground image and a background image into one picture.","Approximate an unavailable shade with a pattern of lighter and darker pixels."],"opts":["Polygon offset","Double buffering","Quad buffering","Spatial anti-aliasing","Dithering","Depth testing","Compositing"],"key":"BCGE","why":"双缓冲（Double buffering）把显示和绘制分开，立体四缓冲（Quad buffering）给每只眼各一对缓冲。图像合成（Compositing）组合整张图像，抖色（Dithering）用相邻颜色模拟中间色。"},{"type":"match","w":"10","p":"40–46","q":"Match each animation task to the most appropriate method.","opts":["Inverse kinematics","Skinning","Keyframe interpolation","Collision detection","Forward kinematics","Texture mapping","Motion capture"],"key":"EAGC","why":"正向运动学（FK）由关节角度求手的位置，逆向运动学（IK）从目标位置反求角度。动作捕捉记录真人动作，关键帧插值补出中间姿势。","items":["Find the hand position from known joint angles.","Find joint angles that place a foot on a specified step.","Record the movements of a real performer.","Generate poses between two poses supplied by an artist."]},{"type":"match","w":"2","p":"Linear Algebra · 13, 24–30","q":"Match each task with the vector operation that performs it directly.","items":["Find the displacement from a starting point to an ending point.","Find the cosine of the angle between two unit vectors.","Obtain a vector perpendicular to two non-parallel edges in 3D.","Keep a non-zero vector's direction and give it length one."],"opts":["Dot product","Matrix transposition","Point subtraction","Length calculation","Cross product","Normalisation","Vector addition"],"key":"CAEF","why":"终点减起点得到位移。单位向量的点积（Dot Product）给出夹角余弦，叉积（Cross Product）给出垂直向量，归一化（Normalisation）保留方向并将长度变为 1。"},{"type":"match","w":"1","p":"History · 9–12","q":"Match each development in interactive graphics with the system or language associated with it.","items":["Drawing geometric constraints with a light pen on the TX-2","Steering a turtle with commands such as FORWARD and RIGHT","The proprietary graphics interface developed for SGI workstations","The vendor-neutral graphics standard derived from IRIS GL"],"opts":["OpenGL","Sketchpad","WebGPU","DLSS","Logo","IRIS GL","GLSL"],"key":"BEFA","why":"Sketchpad 让用户通过光笔直接操作图形，Logo 用海龟的前进和转向来描述图形。SGI 的 IRIS GL 后来发展出可跨厂商使用的 OpenGL。"},{"type":"match","w":"13","p":"54, 59–62","q":"Match each GUI concept to the behaviour it describes.","items":["An application waits for input and dispatches events as they occur.","A dialogue requires a response before the user can return to the main window.","Buttons, panels and windows form a tree used for layout and event dispatch.","A widget uses its own coordinate system and drawing state."],"opts":["Modal interaction","Pointer event","Graphics context","Non-modal interaction","Picking","Event loop","Widget hierarchy"],"key":"FAGC","why":"事件循环（Event loop）分派事件，模态交互（Modal interaction）要求先处理当前任务。控件层级（Widget hierarchy）组织布局和事件传递，图形上下文（Graphics context）保存绘制状态。"},{"type":"match","w":"10","p":"66–68, 73, 81","q":"Match each texture sampling description to its corresponding term.","opts":["Wrapping","Texture modulation","Clamping","Nearest-neighbour filtering","Mipmaps","Bilinear filtering","Trilinear filtering"],"key":"DFEG","why":"最近邻（Nearest neighbour）取一个纹素，双线性过滤（Bilinear）在同一级内插值。Mipmaps 是多级分辨率的纹理，三线性过滤（Trilinear）还混合相邻两级的结果。","items":["Choose the single closest texel.","Interpolate four nearby texels within one level.","Store a chain of successively smaller copies of an image.","Blend filtered results from two adjacent resolution levels."]},{"type":"match","w":"12","p":"11–15, 20, 23","q":"Match each colour representation to its description.","items":["Uses an angle to specify hue on a colour wheel.","Adds a black ink channel to three coloured inks.","Retains a monochrome TV signal and adds two colour components.","Extends a red, green and blue colour with an opacity component."],"opts":["CIE XYZ","HSV","CMYK","RGB","YUV","Linear RGB","RGBA"],"key":"BCEG","why":"HSV 用色相角（Hue）选色，CMYK 中的 K 对应黑色墨水。YUV 保留亮度信号 Y，RGBA 的 Alpha 可表示不透明度。"},{"type":"match","w":"2","p":"Linear Algebra · 38–39, 47–49","q":"For an invertible square matrix M, match each description with the appropriate matrix.","items":["The neutral element for matrix addition","The neutral element for matrix multiplication","The matrix obtained by exchanging the rows and columns of M","The matrix that undoes the transformation represented by M"],"opts":["Identity matrix","Rotation matrix","Negative of M","Transpose of M","Zero matrix","Scaling matrix","Inverse of M"],"key":"EADG","why":"加零矩阵（Zero Matrix）或乘单位矩阵（Identity Matrix）都保留原值。转置（Transpose）交换行列，逆矩阵（Inverse）可以撤销可逆变换。"},{"type":"match","w":"4","p":"20, 31, 34–37","q":"Match each feature of a triangle mesh with its role.","items":["Stores the x, y and z locations of vertices.","Specifies which vertex records form each triangle.","Describes the local surface orientation used in lighting.","Describes the clockwise or anticlockwise order of a face's vertices."],"opts":["Wireframe","Position array","Index array","Texture coordinates","Material colour","Normal array","Winding order"],"key":"BCFG","why":"Position Array 记录位置，Index Array 指定每个三角形使用哪些顶点，Normal Array 提供光照需要的表面朝向。Winding Order 表示顶点排列的顺逆时针方向。"},{"type":"match","w":"6–7","p":"25, 27, 31–32","q":"Match each camera parameter to what it describes.","opts":["Eye position","Near plane","Target point","Far plane","Aspect ratio","Up vector","Field of view"],"key":"CFGE","why":"Target 指定相机看向哪里，Up 指定画面的上方。视场角（Field of view）控制张角，宽高比（Aspect ratio）等于画布宽度除以高度。","items":["Which point the camera looks at","Which direction on the image is regarded as up","The angular extent of the view","The ratio of the canvas width to its height"]},{"type":"match","w":"10","p":"19–24, 39","q":"Match each description of an articulated figure to the correct term.","opts":["Keyframe","Joint","Bone","Degree of freedom","Trajectory","Frame rate","Pose"],"key":"CBDG","why":"骨骼（Bone）是单独变换的部分，关节（Joint）连接骨骼。自由度（Degree of freedom）表示独立运动的维度，姿势（Pose）记录某一时刻的关节状态。","items":["A separately transformed part such as the forearm","The point where two bones meet","An independent rotation allowed at a joint","The set of joint rotations describing the figure at one instant"]},{"type":"match","w":"3","p":"Raster Scan · 1–2","q":"Match each event in a raster-scan CRT display with its name.","items":["The beam draws one horizontal row of the image.","The beam returns to the start of the next row.","The beam returns from the bottom of the screen to the top.","The beam is switched off while it returns."],"opts":["Vertical retrace","Scan line","Refresh rate","Blanking","Horizontal retrace","Flicker","Phosphor decay"],"key":"BEAD","why":"一行是 Scan Line，回到下一行的起点叫 Horizontal Retrace，回到屏幕顶部叫 Vertical Retrace。回扫时关闭电子束的操作叫 Blanking。"},{"type":"match","w":"11","p":"18–21, 31","q":"Match each vector used in the lecture’s lighting calculation to its definition at a surface point.","opts":["Light vector","Surface normal","View vector","Reflection vector","Halfway vector","Tangent vector","Texture coordinate"],"key":"BACE","why":"表面法线（Normal）垂直于表面。光照向量和观察向量都从着色点出发，分别指向光源和眼睛，两者单位方向的角平分方向就是半程向量（Halfway vector）。","items":["Perpendicular to the surface","Points from the surface point towards the light source","Points from the surface point towards the eye","Bisects the angle between the directions to the light and the eye"]},{"type":"match","w":"12","p":"57–60","q":"Match each method of separating the left and right views to the corresponding stereo display technique.","opts":["Parallax barrier","Anaglyph glasses","Active shutter glasses","Motion parallax","Passive polarised glasses","Binocular convergence","Light-field display"],"items":["Red and cyan filters separate the images.","Passive glasses separate images with different polarisation directions.","Glasses alternately block each eye in time with the display.","A patterned screen in front of the display hides different pixel columns from each eye."],"key":"BECA","why":"分色眼镜（Anaglyph）靠颜色分离图像，偏振眼镜靠偏振方向，主动快门眼镜按时间交替遮挡双眼。视差屏障（Parallax barrier）让左右眼看到不同的像素列。"},{"type":"match","w":"13","p":"7–9, 20, 25","q":"Match each task to the component of a traditional OpenGL frame buffer that supports it.","opts":["Vertex buffer","Accumulation buffer","Index buffer","Stencil buffer","Colour buffer","Depth buffer","Texture coordinates"],"items":["Store the red, green, blue and alpha values at a pixel.","Keep a value for deciding which of two overlapping surfaces is closer.","Store a mask that restricts drawing to an irregular region.","Combine weighted contributions from several versions of the same frame."],"key":"EFDB","why":"颜色缓冲（Colour buffer）保存 RGBA，深度缓冲保存深度，模板缓冲保存遮罩。传统累积缓冲（Accumulation buffer）可按权重合并多次渲染的结果。"},{"type":"match","w":"14","p":"20, 25, 30–32","q":"Match each feature of WebGL or WebGPU to the appropriate term.","opts":["Index buffer","GLSL ES","Render bundle","Compute shader","WGSL","Fragment shader","Vertex shader"],"items":["The shading language used by WebGL","The native shading language of WebGPU","A reusable recording of drawing commands in WebGPU","A WebGPU program for parallel work that does not require drawing a primitive"],"key":"BECD","why":"WebGL 使用 GLSL ES，WebGPU 使用 WGSL。渲染命令包（Render bundle）可重复执行一组绘制命令，计算着色器（Compute shader）则可直接运行并行计算。"},{"type":"match","w":"2","p":"Lines · 11–15, 19–21","q":"Match each description of a straight line in 2D to the appropriate term.","opts":["Normal vector","Slope","Explicit form","Direction vector","Signed distance","Parametric form","Implicit form"],"items":["An equation of the form ax + by + c = 0, with a and b not both zero","An expression for a point on the line in terms of a variable t","A non-zero vector perpendicular to the line","A scalar whose magnitude gives the shortest distance to the line and whose sign identifies the side"],"key":"GFAE","why":"隐式方程（Implicit form）可以描述竖直线，参数式（Parametric form）用 t 确定点的位置。法向量（Normal）垂直于直线，有符号距离的正负可区分两侧。"},{"type":"match","w":"11","p":"36–37","q":"Match each desired change in a Babylon.js StandardMaterial to the property you would adjust.","opts":["specularPower","roughness","diffuseColor","alpha","specularColor","emissiveColor","ambientColor"],"items":["Change the matt colour of a surface under direct light.","Change the colour of a glossy highlight without changing its width.","Make a panel appear to glow even with the lights switched off.","Make a solid-looking surface partly transparent."],"key":"CEFD","why":"diffuseColor 控制漫反射颜色，specularColor 控制高光颜色，specularPower 控制高光的集中程度。emissiveColor 控制自发光，alpha 控制不透明度。"},{"type":"match","w":"1","p":"History · 11–12, 20–21","q":"Match each development in graphics hardware or programming to the associated product or interface.","opts":["Immediate mode","3dfx Voodoo","Retained mode","Sketchpad","IRIS GL","GeForce 256","OpenGL 2.0"],"items":["The early OpenGL style of submitting vertices between glBegin and glEnd","The 1996 consumer graphics card that accelerated rasterisation and texturing","The 1999 NVIDIA chip that took over transformation and lighting calculations","The OpenGL release that introduced GLSL for programmable shaders"],"key":"ABFG","why":"早期 OpenGL 的立即模式（Immediate mode）逐个提交顶点。Voodoo 加速光栅化与纹理处理，GeForce 256 又把变换和光照交给显卡，OpenGL 2.0 引入 GLSL。"},{"type":"match","w":"10","p":"12, 18, 49–50","q":"Match each animation concept to the description that best illustrates it.","opts":["Spherical interpolation (SLERP)","Gimbal lock","Inverse kinematics","Delta time","Motion capture","Linear interpolation (LERP)","Frame rate"],"items":["Use the time since the previous frame to update an object’s position.","Move along a straight path between two position keyframes at a constant speed.","Interpolate between two unit quaternions along a smooth arc at constant angular speed.","Lose a rotational degree of freedom when two Euler rotation axes line up."],"key":"DFAB","why":"每帧经过的时间（Delta time）可以用于更新位置。LERP 适合直线位置插值，SLERP 适合四元数旋转插值，欧拉旋转轴重合时会发生万向节锁（Gimbal lock）。"},{"type":"match","w":"12","p":"4–8, 57–58","q":"Match each description of human vision to the appropriate term.","opts":["Focal plane","Retina","Rods","Lens","Convergence","Cones","Accommodation"],"items":["The part of the eye that adjusts focus to form a clear image on the retina","The layer containing the eye’s light-sensitive cells","The cells that support mainly monochrome vision in dim light","The cells with three types of wavelength sensitivity that support colour vision"],"key":"DBCF","why":"晶状体（Lens）把光聚焦在视网膜（Retina）上。视杆细胞（Rods）适合暗光环境，三类视锥细胞（Cones）对不同波长的响应构成色觉的基础。"}]</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {
+ clock:'<circle cx="12" cy="12" r="9.4"/><path d="M12 6.6V12l3.7 2.3"/>',
+ book:'<path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/>',
+ play:'<path d="M6 4.5a1 1 0 0 1 1.5-.9l12.3 7.5a1 1 0 0 1 0 1.8L7.5 20.4a1 1 0 0 1-1.5-.9Z" fill="currentColor"/>',
+ pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+ flag:'<path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/>',
+ left:'<path d="m10 5-7 7 7 7M3 12h18"/>',
+ right:'<path d="m14 5 7 7-7 7M21 12H3"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ check:'<path d="m5 12 4.6 4.6L19 7"/>',
+ ok:'<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/>',
+ x:'<path d="M6 6l12 12M6 18 18 6"/>',
+ reset:'<path d="M4.3 10a8 8 0 1 1 1.3 6.8M4 4.8V10h5.4"/>',
+ eye:'<path d="M1.7 12S5.1 4.5 12 4.5 22.3 12 22.3 12 18.9 19.5 12 19.5 1.7 12 1.7 12Z"/><circle cx="12" cy="12" r="3"/>',
+ hide:'<path d="M3 3l18 18M9 5q8-2 13 7l-3 4M6 6q-3 2-4 6 5 9 14 6M10 10q-2 5 4 4"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ send:'<path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6q0-2-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="m8 14 3 3 5-6"/>',
+ save:'<path d="M12 2c-3 2-5 3-9 4v6q.7 6 9 10 8.3-4 9-10V6q-5-1-9-4Z"/><path d="m8 11.5 3 3 5-5"/>',
+ report:'<path d="M4 21V4M4 21h17M9 16v-4M14 16V5M19 16V9"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.2"/>'
+};
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+document.querySelectorAll('[data-symbol]').forEach(el=>el.outerHTML=icon(el.dataset.symbol));
+const questions=JSON.parse($('question-data').textContent);
+const abc='ABCDEFG', total=questions.length, ids=questions.map((q,i)=>i);
+const types={
+ single:{title:'Single choice',pts:2,hint:'Select one answer.'},
+ tf:{title:'True or false',pts:1,hint:'Decide whether the statement is true or false.'},
+ match:{title:'Matching',pts:3,hint:'Choose one letter per row. Each letter can be used once. Three options are unused.'}
+};
+for (const [t,def] of Object.entries(types)) def.list=ids.filter(i=>questions[i].type===t);
+const marks=i=>types[questions[i].type].pts;
+const maximum=ids.reduce((n,i)=>n+marks(i),0);
+const DURATION=135*60*1000, storageKey='comp3033j-exam-482c363aebd2';
+const empty=i=>questions[i].type==='match'?'----':'';
+const fresh=()=>({a:ids.map(empty),flag:ids.map(()=>false),seen:ids.map(()=>false),i:0,phase:'ready',remaining:DURATION,deadline:0,endedBy:'',finishedAt:0,overview:false});
+let state=fresh(), saved=true, sessionFilter='all', revealed=false, toastId, lastTimerButton='', lastSavedText='';
+const isOver=()=>state.phase==='finished';
+const getTime=()=>state.phase==='running'?Math.max(0,state.deadline-Date.now()):state.remaining;
+const fmt=t=>[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,'0')).join(':');
+const formatTime=ms=>fmt(Math.ceil(ms/1000));
+const h=txt=>String(txt).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const sum=arr=>arr.reduce((a,b)=>a+b,0);
+const filled=i=>state.a[i].replaceAll('-','').length;
+const complete=i=>filled(i)===questions[i].key.length;
+const unanswered=i=>!filled(i);
+const partial=i=>!unanswered(i)&&!complete(i);
+function score(i){
+  const q=questions[i],a=state.a[i];
+  if(q.type==='match')return Array.from(q.key).reduce((s,c,j)=>s+(c===a[j] ? 0.75 : 0),0);
+  return q.key===a?marks(i):0;
+}
+const full=i=>score(i)===marks(i);
+function resultClass(i){
+  if(unanswered(i))return '';
+  if(!isOver())return complete(i)?'done':'todo';
+  if(full(i))return 'pass';
+  return score(i)>0?'some':'fail';
+}
+function note(message){
+  $('toast').textContent=message;$('toast').hidden=false;
+  clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,3000);
+}
+function storeState(){
+  try{localStorage.setItem(storageKey,JSON.stringify(state));saved=true}catch{saved=false}
+  const status=saved?'Saved locally':'Saving unavailable';
+  if(lastSavedText!==status){
+    lastSavedText=status;
+    $('saveState').innerHTML=icon(saved?'save':'info')+status;
+    $('saveState').classList.toggle('error',!saved);
+    $('saveState').title=saved?'Progress is saved in this browser on this device.':'Keep this tab open to retain your work.';
+    if(!saved)note('Local saving is unavailable. Keep this tab open.');
+  }
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(storageKey)||'null');
+    if(!s)return;
+    if(!['ready','running','paused','finished'].includes(s.phase)||!ids.includes(s.i)||
+       !['a','flag','seen'].every(k=>Array.isArray(s[k])&&s[k].length===total)||
+       !Number.isFinite(s.remaining)||!Number.isFinite(s.deadline))return;
+    if(!s.a.every((v,i)=>{
+      if(typeof v!=='string')return false;
+      const q=questions[i],chars=[...v.replaceAll('-','')];
+      if(!chars.every(c=>abc.slice(0,q.opts.length).includes(c))||new Set(chars).size!==chars.length)return false;
+      return q.type==='match'?v.length===4:!v.includes('-')&&v.length<=q.key.length;
+    }))return;
+    state=s;
+  }catch{}
+}
+function drawClock(){
+  const ms=getTime(), clock=formatTime(ms);
+  if($('clock').textContent!==clock)$('clock').textContent=clock;
+  $('digits').classList.toggle('low',ms<300001&&!isOver());
+  const b=$('timerBtn');
+  if(lastTimerButton!==state.phase){
+    lastTimerButton=state.phase;
+    b.disabled=isOver();
+    b.innerHTML=({
+      ready:icon('play')+'<span>Start<span class="extra"> timer</span></span>',
+      running:icon('pause')+'Pause',
+      paused:icon('play')+'Resume',
+      finished:icon('ok')+'Submitted'
+    })[state.phase];
+    $('digits').title=({ready:'Ready to start',running:'Time remaining',paused:'Timer paused',finished:'Time remaining at submission'})[state.phase];
+  }
+}
+function expireIfNeeded(){
+  if(state.phase==='running'&&getTime()<=0){finish('timeout');return true}
+  return false;
+}
+function tick(){if(!expireIfNeeded())drawClock()}
+function toggleClock(){
+  if(isOver()||expireIfNeeded())return;
+  if(state.phase==='running'){
+    state.remaining=getTime();state.phase='paused';state.deadline=0;
+  }else{
+    state.deadline=Date.now()+state.remaining;state.phase='running';
+  }
+  storeState();drawClock();
+}
+function availableFilters(){
+  return [
+    ['all','All',()=>true],
+    ...(isOver()?[['missed','To review',i=>!full(i)],['wrong','Incorrect',i=>resultClass(i)==='fail'],['some','Partial marks',i=>resultClass(i)==='some']]:[['open','Unfinished',i=>!complete(i)],['partial','Incomplete',partial]]),
+    ['blank','Unanswered',unanswered],['flag','Flagged',i=>state.flag[i]],['seen','Checked',i=>state.seen[i]]
+  ];
+}
+function subset(){
+  const fn=availableFilters().find(f=>f[0]===sessionFilter);
+  return fn?ids.filter(fn[2]):ids;
+}
+function keepFocus(parent,fn){
+  const id=parent.contains(document.activeElement)&&document.activeElement.id;
+  fn();
+  if(id&&$(id)&&!$(id).disabled)$(id).focus({preventScroll:true});
+}
+function renderNav(){
+  const done=ids.filter(complete).length, numFlags=state.flag.filter(Boolean).length, end=isOver(), attained=end?sum(ids.map(score)):0;
+  $('progress').innerHTML=end?`<strong>${attained} / ${maximum}</strong> marks`:`<strong>${done} of ${total}</strong> answered`;
+  $('mobileCount').textContent=end?attained+'/'+maximum:done+'/'+total;
+  $('fill').style.width=(end?attained/maximum:done/total)*100+'%';
+  $('flagCount').innerHTML=icon('flag')+numFlags+' flagged';
+  $('flagCount').classList.toggle('has',numFlags>0);
+  $('flagCount').title='Filter flagged questions';
+  const list=availableFilters();
+  if(!list.some(x=>x[0]===sessionFilter))sessionFilter='all';
+  if($('filter').dataset.mode!==String(end)){
+    $('filter').innerHTML=list.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
+    $('filter').dataset.mode=String(end);
+  }
+  $('filter').value=sessionFilter;
+  const map=subset();
+  $('resetFilter').hidden=sessionFilter==='all';
+  const labels={'':'Unanswered',todo:'Incomplete',done:'Answered',pass:'Correct',some:'Partial marks',fail:'Incorrect'};
+  const basic=map.map(i=>{
+    const current=!state.overview&&state.i===i, cls=resultClass(i);
+    const desc='Question '+(i+1)+' · '+types[questions[i].type].title+' · '+labels[cls]+(state.flag[i]?' · Flagged':'')+(state.seen[i]?' · Checked':'');
+    return `<button data-act="jump" data-id="${i}" id="n${i}" class="cell ${cls}${current?' current':''}${state.flag[i]?' flagged':''}${state.seen[i]&&!end?' checked':''}" title="${desc}" aria-label="${desc}" ${current?'aria-current="step"':''}>${i+1}</button>`;
+  }).join('');
+  keepFocus($('numbers'),()=>{$('numbers').innerHTML=map.length?`<div class="grid">${basic}</div>`:'<div class="empty">No questions match this filter.</div>'});
+  const legend=end?[['pass','Correct'],['some','Partial'],['fail','Incorrect'],['','Blank']]:[['current','Current'],['done','Answered'],['todo','Incomplete'],['flagMini','Flagged']];
+  $('legend').innerHTML=legend.map(([cls,txt])=>`<span><i class="${cls}"></i>${txt}</span>`).join('');
+  $('submit').innerHTML=end?(state.overview?icon('book')+'Review answers':icon('report')+'View results'):icon('send')+'Submit exam';
+}
+function answerLabels(q,a){
+  if(q.type==='tf')return a?q.opts[abc.indexOf(a)]:'Unanswered';
+  if(q.type==='match')return [...a].map((c,j)=>`<span>${j+1} → ${c==='-'?'–':c}</span>`).join('');
+  return a?[...a].join(', '):'Unanswered';
+}
+function answerExplanation(i){
+  const q=questions[i],value=score(i);
+  const label=unanswered(i)?'Unanswered':full(i)?'Correct':value?'Partially correct':partial(i)?'Incomplete':'Incorrect';
+  const cls=unanswered(i)?'muted':full(i)?'right':value?'part':'incorrect';
+  const ref=q.p.replace(/^(.*? · )?([0-9].*)$/,(_,book,p)=>(book||'')+(/,|–|-/.test(p)?'pp. ':'p. ')+p);
+  return `<section id="response" aria-label="Answer and explanation">
+    <div class="row"><h3 class="${cls}">${icon(full(i)?'ok':'info')}${label}</h3><b>${value} / ${marks(i)}</b></div>
+    <div class="answer">${q.type==='match'?'<div class="muted">Your answers &nbsp; '+answerLabels(q,state.a[i])+'</div>':''}Correct answer${q.key.length>1?'s':''} &nbsp; ${answerLabels(q,q.key)}</div>
+    <p lang="zh-CN" class="why">${h(q.why)}</p>
+    <div class="ref">${icon('book')}Week ${h(q.w)} · ${h(ref)}</div>
+  </section>`;
+}
+function choiceBlock(q,a,show){
+  return `<div class="choices" role="group" aria-labelledby="stem">${q.opts.map((opt,k)=>{
+    const c=abc[k],on=a.includes(c),good=show&&q.key.includes(c),wrong=show&&on&&!good;
+    return `<button class="option${on?' chosen':''}${good?' good':''}${wrong?' wrong':''}" id="opt${c}" aria-pressed="${on}" data-act="choose" data-c="${c}" ${isOver()?'disabled':''}>
+      <span aria-hidden="true" class="marker"></span>
+      ${q.type==='tf'?'':'<span class="letter">'+c+'.</span>'}<span class="text">${h(opt)}</span>
+      ${good||wrong?'<span class="status" aria-label="'+(good?'Correct option':'Incorrect selection')+'">'+icon(good?'check':'x')+'</span>':''}
+    </button>`;
+  }).join('')}</div>`;
+}
+function matchBlock(q,a,show){
+  const options=q.opts.map((o,k)=>`<div class="key-tag"><b>${abc[k]}</b><span>${h(o)}</span></div>`).join('');
+  const rows=q.items.map((item,j)=>{
+    const buttons=q.opts.map((o,k)=>{
+      const c=abc[k], on=a[j]===c, other=!on&&a.includes(c);
+      return `<button class="pick${other&&!show?' used':''}${show&&q.key[j]===c?' yes':show&&on?' no':''}" data-act="match" id="match${j}${c}" data-pos="${j}" data-c="${c}" title="${h(o)}" aria-label="${j+1}. ${c}. ${h(o)}" aria-pressed="${on}" ${isOver()?'disabled':''}>${c}</button>`;
+    }).join('');
+    return `<div class="pair"><div class="pairtext" id="prompt${j}"><b>${j+1}.</b><span>${h(item)}</span></div><div class="letters" role="group" aria-labelledby="prompt${j}">${buttons}</div></div>`;
+  }).join('');
+  return `<div class="bank">${options}</div><div class="pairs">${rows}</div>`;
+}
+function makeButton(act,cls,txt,props=''){return `<button data-act="${act}" class="btn ${cls}" ${props}>${txt}</button>`}
+function navigationFor(i){
+  const inView=subset();
+  if(sessionFilter!=='all'&&inView.length){
+    const back=inView.filter(x=>x<i),front=inView.filter(x=>x>i);
+    return {prev:back.at(-1),next:front[0],subset:true};
+  }
+  return {prev:i>0?i-1:undefined,next:i<total-1?i+1:undefined,subset:false};
+}
+function renderSheet(){
+  const i=state.i,q=questions[i],d=types[q.type],a=state.a[i],end=isOver(),show=revealed||end;
+  const arm=state.flag[i],where=navigationFor(i);
+  const prev=makeButton('prev','',icon('left')+'Previous',where.prev===undefined?'disabled':'');
+  const next=where.next!==undefined?makeButton('next','primary','Next '+icon('right')):where.subset&&!end?makeButton('leaveFilter','primary','All questions'):makeButton('submit','primary',end?'Results':'Submit exam');
+  const later=state.seen[i]&&!end&&!show?'Checked · ':'';
+  const action=end?'':`<div class="tools">
+    ${makeButton('check','small',icon(show?'hide':'eye')+(show?'Hide answer':'Check answer'),`id="check" aria-expanded="${show}"`)}
+    ${makeButton('clear','small quiet',icon('reset')+'Clear answer','id="clear"'+(unanswered(i)?' disabled':''))}
+  </div>`;
+  const flagText=arm?'Flagged':'Flag';
+  const flag=makeButton('flag','small'+(arm?' on':''),icon('flag')+'<span class="flagtext">'+flagText+'</span>',`id="flag" aria-label="${arm?'Remove flag':'Flag question'}" aria-pressed="${arm}" title="${arm?'Remove flag':'Flag for review'}"`);
+  $('sheet').className='panel '+q.type;
+  keepFocus($('sheet'),()=>{$('sheet').innerHTML=`
+   <div class="row qhead"><div class="line"><h2 id="qnumber" class="number">Question ${i+1}</h2><span class="qtype">${d.title}</span><span class="qmarks">${d.pts} mark${d.pts===1?'':'s'}</span></div>${flag}</div>
+   <div class="body"><p id="stem" class="stem">${h(q.q)}</p><div class="hint"><span>${d.hint}</span></div>
+   ${q.type==='match'?matchBlock(q,a,show):choiceBlock(q,a,show)}
+   ${action}${show?answerExplanation(i):''}
+   </div>
+   <div class="qfoot">${prev}<div class="muted">${later}${i+1} of ${total}</div>${next}</div>`});
+}
+
+function renderReport(){
+  const got=sum(ids.map(score)),numCorrect=ids.filter(full).length;
+  const stats=[['Correct',numCorrect],['Partial marks',ids.filter(i=>resultClass(i)==='some').length],['Incorrect',ids.filter(i=>resultClass(i)==='fail').length],['Blank',ids.filter(unanswered).length]];
+  const rows=Object.values(types).map(({title,list,pts})=>`<tr><td>${title}</td><td>${list.length}</td><td>${list.filter(full).length}</td><td>${sum(list.map(score))} / ${list.length*pts}</td></tr>`).join('');
+  const review=makeButton('missed','primary','Review mistakes ('+(total-numCorrect)+')',numCorrect===total?'disabled':'');
+  const flags=makeButton('flagreview','','Review flags ('+state.flag.filter(Boolean).length+')',state.flag.some(Boolean)?'':'disabled');
+  $('report').innerHTML=`<div class="scorebox">
+    <div><h2>Exam results</h2><p class="muted">${state.endedBy==='timeout'?'Time expired · Auto-submitted':'Exam submitted'} · ${Number((got*100/maximum).toFixed(2))}%</p></div>
+    <div class="score">${got}<small> / ${maximum} marks</small></div></div>
+    <div class="summary">${stats.map(([name,n])=>`<div class="metric"><b>${n}</b>${name}</div>`).join('')}</div>
+    <table aria-label="Score breakdown"><thead><tr><th>Question type</th><th>Questions</th><th>Correct</th><th>Marks</th></tr></thead><tbody>${rows}
+    <tr class="total"><td>Total</td><td>${total}</td><td>${numCorrect}</td><td>${got} / ${maximum}</td></tr></tbody></table>
+    <p class="note">${state.seen.filter(Boolean).length} answer${state.seen.filter(Boolean).length===1?'':'s'} checked before submission · ${state.remaining===DURATION?'Untimed attempt':'Time used on timer '+fmt(Math.round((DURATION-state.remaining)/1000))}</p>
+    <p class="note">Your final selections were scored. You can review all missed and unanswered questions.</p>
+    <div class="reportlinks">${review}${flags}${makeButton('restart','',icon('reset')+'New attempt')}</div>`;
+}
+function render(){
+  $('sheet').hidden=state.overview;
+  $('report').hidden=!state.overview;
+  $('helpBar').hidden=state.overview;
+  if(state.overview){$('sheet').replaceChildren();renderReport()}else{$('report').replaceChildren();renderSheet()}
+  drawClock();renderNav();
+}
+function closeMap(){
+  document.body.classList.remove('map');$('mobileMap').setAttribute('aria-expanded','false');
+  $('navigator').removeAttribute('role');$('navigator').removeAttribute('aria-modal');
+  document.querySelector('header').inert=false;document.querySelector('.intro').inert=false;document.querySelector('main').inert=false;
+}
+function openMap(){
+  document.body.classList.add('map');$('mobileMap').setAttribute('aria-expanded','true');
+  $('navigator').setAttribute('role','dialog');$('navigator').setAttribute('aria-modal','true');
+  document.querySelector('header').inert=true;document.querySelector('.intro').inert=true;document.querySelector('main').inert=true;
+  $('closeMap').focus({preventScroll:true});
+}
+function scrollTop(){
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function go(i){
+  if(!ids.includes(i))return;
+  closeMap();state.overview=false;state.i=i;revealed=false;
+  $('toast').hidden=true;storeState();render();scrollTop();
+}
+function changeFilter(value){sessionFilter=value;renderNav();if(!state.overview)renderSheet()}
+function move(dir){
+  const nav=navigationFor(state.i),target=nav[dir];
+  if(target!==undefined)go(target);
+}
+function review(filter){
+  sessionFilter=filter;
+  const first=subset()[0];
+  if(first===undefined){sessionFilter='all';note('No questions in that group.');return}
+  go(first);
+}
+function overview(){
+  closeMap();state.overview=true;sessionFilter='all';revealed=false;storeState();render();scrollTop();
+}
+function choose(c,j){
+  if(isOver()||state.overview)return;
+  const i=state.i,q=questions[i],a=state.a[i];
+  if(q.type==='match'){
+    const list=[...a];
+    if(a.includes(c)&&a[j]!==c){
+      note('Option '+c+' is already used in row '+(a.indexOf(c)+1)+'. Select it there again to release it.');
+      return;
+    }
+    list[j]=list[j]===c?'-':c;
+    state.a[i]=list.join('');
+  }else state.a[i]=c;
+  storeState();renderSheet();renderNav();
+}
+function flag(){
+  if(state.overview)return;
+  const i=state.i;state.flag[i]=!state.flag[i];storeState();renderSheet();renderNav();
+}
+function showDialog(title,body,buttons){
+  $('modalTitle').textContent=title;$('modalbody').innerHTML=body;$('modalfoot').innerHTML=buttons;
+  if(!$('dialog').open)$('dialog').showModal();
+}
+function guide(){
+  const rows=Object.values(types).map(({title,pts,list})=>`<tr><td><button class="jump" data-act="section" data-id="${list[0]}">${title}</button></td><td>${list[0]+1}–${list.at(-1)+1}</td><td>${list.length} × ${pts}</td><td>${list.length*pts}</td></tr>`).join('');
+  const settings=`<div class="settings">${isOver()?'':makeButton('resetTimer','small','Reset timer',state.phase==='ready'?'disabled':'')}${makeButton('restart','small danger','Restart exam')}</div>`;
+  showDialog('Exam guide',`
+    <p>COMP3033J · Computer Graphics · Weeks 1–14</p>
+    <table><thead><tr><th>Jump to section</th><th>Questions</th><th>Count × marks</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+    <p><strong>Scoring</strong> · ${maximum} marks. Choose one answer for each single-choice or true-or-false question. Each correct match earns 0.75 marks, up to 3 per question. No negative marking.</p>
+    <p><strong>Timing</strong> · Start the 135-minute timer when ready, or practise untimed. Pausing stops the clock only. A running timer continues if you leave the page. When time runs out, submission happens automatically, or when you next open the file.</p>
+    <p><strong>Review</strong> · Check answer shows the solution and a Chinese explanation. You may edit your selection until submission. The score uses your final answers.</p>
+    <p><strong>Navigation</strong> · Flag questions to revisit them. Choose a filter to navigate only that group. Click a selected matching letter again to clear it. A dot on a number marks an answer you checked.</p>
+    <p class="note">${saved?'Progress is saved locally in this browser. Keep the same file location and browser to resume.':'This browser has disabled local saving. Keep the page open until you finish.'}</p>${settings}`,makeButton('close','primary','Done'));
+}
+function submit(){
+  if(isOver()){if(state.overview)review('all');else overview();return}
+  const blank=ids.filter(unanswered).length,incomplete=ids.filter(partial).length,marked=state.flag.filter(Boolean).length;
+  closeMap();
+  const extra=blank+incomplete?makeButton('openFirst','','Review unfinished'):'';
+  showDialog('Submit exam?',`<p><strong>${total-blank-incomplete} of ${total} questions answered</strong></p>
+    <p>${blank} unanswered · ${incomplete} incomplete · ${marked} flagged</p>
+    <p>Your answers will be locked. You can view your score, correct answers and explanations after submission.</p>`,makeButton('close','quiet','Cancel')+extra+makeButton('confirm','primary','Submit exam'));
+}
+function finish(reason){
+  if(isOver())return;
+  $('dialog').close();closeMap();
+  state.remaining=reason==='timeout'?0:getTime();state.deadline=0;state.phase='finished';
+  state.finishedAt=Date.now();state.endedBy=reason;overview();
+}
+function confirmReset(timerOnly){
+  showDialog(timerOnly?'Reset timer?':'Start a new attempt?',
+    timerOnly?'The timer will return to 02:15:00 and stop. All your answers and flags will be kept.':'This clears your current answers, flags, timer and score. You will start the same 90-question paper again.',
+    makeButton('close','','Cancel')+makeButton(timerOnly?'doTimerReset':'doRestart',timerOnly?'primary':'danger',timerOnly?'Reset timer':'Restart exam'));
+}
+function check(){
+  if(isOver())return;
+  revealed=!revealed;
+  if(revealed)state.seen[state.i]=true;
+  storeState();renderSheet();renderNav();
+  if(revealed)$('response').scrollIntoView({block:'nearest',behavior:'instant'});
+}
+const actions={
+  timer:toggleClock,guide,flag,prev:()=>move('prev'),next:()=>move('next'),map:openMap,closeMap,
+  jump:b=>go(+b.dataset.id),choose:b=>choose(b.dataset.c),match:b=>choose(b.dataset.c,+b.dataset.pos),
+  clear:()=>{if(!isOver()){state.a[state.i]=empty(state.i);revealed=false;storeState();renderSheet();renderNav()}},
+  check,submit,close:()=>$('dialog').close(),
+  section:b=>{$('dialog').close();sessionFilter='all';go(+b.dataset.id)},
+  confirm:()=>finish('manual'),
+  openFirst:()=>{$('dialog').close();review('open')},
+  restart:()=>confirmReset(false),resetTimer:()=>confirmReset(true),
+  doRestart:()=>{$('dialog').close();sessionFilter='all';state=fresh();go(0)},
+  doTimerReset:()=>{if(isOver())return;$('dialog').close();state.phase='ready';state.remaining=DURATION;state.deadline=0;storeState();drawClock()},
+  flags:()=>changeFilter(sessionFilter==='flag'?'all':'flag'),all:()=>changeFilter('all'),
+  leaveFilter:()=>{sessionFilter='all';go(Math.min(total-1,state.i+1))},
+  missed:()=>review('missed'),flagreview:()=>review('flag')
+};
+document.addEventListener('click',event=>{
+  const b=event.target.closest('[data-act]');
+  if(!b||b.disabled||expireIfNeeded())return;
+  $('toast').hidden=true;
+  const fn=actions[b.dataset.act];if(fn)fn(b);
+});
+$('filter').addEventListener('change',()=>changeFilter($('filter').value));
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||$('dialog').open)return;
+  if(document.body.classList.contains('map')){
+    if(event.key==='Escape'){closeMap();$('mobileMap').focus()}return;
+  }
+  if(state.overview||event.target.matches('select,input,textarea')||expireIfNeeded())return;
+  if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();move(event.key==='ArrowLeft'?'prev':'next')}
+  else if(event.key.toLowerCase()==='f'&&!event.repeat){event.preventDefault();flag()}
+});
+window.addEventListener('resize',()=>{if(window.innerWidth>980&&document.body.classList.contains('map'))closeMap()});
+document.addEventListener('visibilitychange',tick);
+window.addEventListener('pageshow',tick);
+window.addEventListener('storage',e=>{
+  if(e.key===storageKey&&e.newValue){
+    load();revealed=false;sessionFilter='all';$('dialog').close();closeMap();render();tick();
+  }
+});
+load();render();tick();storeState();setInterval(tick,250);
+</script>
+</body></html>
