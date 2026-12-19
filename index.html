@@ -237,7 +237,7 @@ aside{display:none;position:fixed;right:2vw;top:14px;width:min(94vw,420px);max-h
     <div class="timer">
       <button id="guide" data-act="guide" aria-label="Exam guide and settings"><i data-symbol="book"></i><span>Exam guide</span></button>
       <span class="separ"></span>
-      <div id="digits" role="timer" aria-label="Time remaining"><i data-symbol="clock"></i><span id="clock">02:15:00</span></div>
+      <div id="digits" role="timer" aria-label="Time remaining"><i data-symbol="clock"></i><span id="clock">01:35:00</span></div>
       <button id="timerBtn" class="btn small" data-act="timer">Start timer</button>
     </div>
   </div>
@@ -246,7 +246,7 @@ aside{display:none;position:fixed;right:2vw;top:14px;width:min(94vw,420px);max-h
   <div class="intro">
     <div class="intro-left">
       <h1>Final practice exam</h1>
-      <div class="metrics"><span>90 questions</span><span>200 marks</span><span>135 minutes</span></div>
+      <div class="metrics"><span>90 questions</span><span>200 marks</span><span>95 minutes</span></div>
     </div>
     <span id="saveState"></span>
     <button class="btn small" id="mobileMap" data-act="map" aria-label="Open question navigator" aria-controls="navigator" aria-expanded="false"><i data-symbol="grid"></i><span class="extra">Questions</span><span id="mobileCount" class="badge">0/90</span></button>
@@ -322,9 +322,9 @@ const types={
 for (const [t,def] of Object.entries(types)) def.list=ids.filter(i=>questions[i].type===t);
 const marks=i=>types[questions[i].type].pts;
 const maximum=ids.reduce((n,i)=>n+marks(i),0);
-const DURATION=135*60*1000, storageKey='comp3033j-exam-482c363aebd2';
+const DURATION=95*60*1000, storageKey='comp3033j-exam-482c363aebd2';
 const empty=i=>questions[i].type==='match'?'----':'';
-const fresh=()=>({a:ids.map(empty),flag:ids.map(()=>false),seen:ids.map(()=>false),i:0,phase:'ready',remaining:DURATION,deadline:0,endedBy:'',finishedAt:0,overview:false});
+const fresh=()=>({a:ids.map(empty),flag:ids.map(()=>false),seen:ids.map(()=>false),i:0,phase:'ready',duration:DURATION,remaining:DURATION,deadline:0,endedBy:'',finishedAt:0,overview:false});
 let state=fresh(), saved=true, sessionFilter='all', revealed=false, toastId, lastTimerButton='', lastSavedText='';
 const isOver=()=>state.phase==='finished';
 const getTime=()=>state.phase==='running'?Math.max(0,state.deadline-Date.now()):state.remaining;
@@ -376,6 +376,24 @@ function load(){
       if(!chars.every(c=>abc.slice(0,q.opts.length).includes(c))||new Set(chars).size!==chars.length)return false;
       return q.type==='match'?v.length===4:!v.includes('-')&&v.length<=q.key.length;
     }))return;
+    // Earlier attempts did not store their original time allowance.
+    const previous = s.duration ?? 8_100_000;
+    if(s.phase==='finished'){
+      s.duration=previous;
+    }else if(previous!==DURATION){
+      const now=Date.now();
+      const oldLeft=s.phase==='running'?s.deadline-now:s.remaining;
+      const left=DURATION-Math.max(0,previous-oldLeft);
+      if(s.phase==='ready'||left<=0){
+        // A change in the time limit must not lock a student's answers.
+        if(s.phase!=='ready')note('Time limit updated. Your answers are saved. Start the new timer when ready.');
+        s.phase='ready';s.remaining=DURATION;s.deadline=0;
+      }else{
+        s.remaining=left;
+        s.deadline=s.phase==='running'?now+left:0;
+      }
+      s.duration=DURATION;
+    }
     state=s;
   }catch{}
 }
@@ -535,7 +553,7 @@ function renderReport(){
     <div class="summary">${stats.map(([name,n])=>`<div class="metric"><b>${n}</b>${name}</div>`).join('')}</div>
     <table aria-label="Score breakdown"><thead><tr><th>Question type</th><th>Questions</th><th>Correct</th><th>Marks</th></tr></thead><tbody>${rows}
     <tr class="total"><td>Total</td><td>${total}</td><td>${numCorrect}</td><td>${got} / ${maximum}</td></tr></tbody></table>
-    <p class="note">${state.seen.filter(Boolean).length} answer${state.seen.filter(Boolean).length===1?'':'s'} checked before submission · ${state.remaining===DURATION?'Untimed attempt':'Time used on timer '+fmt(Math.round((DURATION-state.remaining)/1000))}</p>
+    <p class="note">${state.seen.filter(Boolean).length} answer${state.seen.filter(Boolean).length===1?'':'s'} checked before submission · ${state.remaining===state.duration?'Untimed attempt':'Time used on timer '+fmt(Math.round((state.duration-state.remaining)/1000))}</p>
     <p class="note">Your final selections were scored. You can review all missed and unanswered questions.</p>
     <div class="reportlinks">${review}${flags}${makeButton('restart','',icon('reset')+'New attempt')}</div>`;
 }
@@ -608,7 +626,7 @@ function guide(){
     <p>COMP3033J · Computer Graphics · Weeks 1–14</p>
     <table><thead><tr><th>Jump to section</th><th>Questions</th><th>Count × marks</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
     <p><strong>Scoring</strong> · ${maximum} marks. Choose one answer for each single-choice or true-or-false question. Each correct match earns 0.75 marks, up to 3 per question. No negative marking.</p>
-    <p><strong>Timing</strong> · Start the 135-minute timer when ready, or practise untimed. Pausing stops the clock only. A running timer continues if you leave the page. When time runs out, submission happens automatically, or when you next open the file.</p>
+    <p><strong>Timing</strong> · Start the 95-minute timer when ready, or practise untimed. Pausing stops the clock only. A running timer continues if you leave the page. When time runs out, submission happens automatically, or when you next open the file.</p>
     <p><strong>Review</strong> · Check answer shows the solution and a Chinese explanation. You may edit your selection until submission. The score uses your final answers.</p>
     <p><strong>Navigation</strong> · Flag questions to revisit them. Choose a filter to navigate only that group. Click a selected matching letter again to clear it. A dot on a number marks an answer you checked.</p>
     <p class="note">${saved?'Progress is saved locally in this browser. Keep the same file location and browser to resume.':'This browser has disabled local saving. Keep the page open until you finish.'}</p>${settings}`,makeButton('close','primary','Done'));
@@ -630,7 +648,7 @@ function finish(reason){
 }
 function confirmReset(timerOnly){
   showDialog(timerOnly?'Reset timer?':'Start a new attempt?',
-    timerOnly?'The timer will return to 02:15:00 and stop. All your answers and flags will be kept.':'This clears your current answers, flags, timer and score. You will start the same 90-question paper again.',
+    timerOnly?'The timer will return to 01:35:00 and stop. All your answers and flags will be kept.':'This clears your current answers, flags, timer and score. You will start the same 90-question paper again.',
     makeButton('close','','Cancel')+makeButton(timerOnly?'doTimerReset':'doRestart',timerOnly?'primary':'danger',timerOnly?'Reset timer':'Restart exam'));
 }
 function check(){
